@@ -282,6 +282,8 @@ function draw(){
    if(OWN&&touch&&navigator.canShare&&navigator.canShare({files:[F]})){e.preventDefault();m('請在選單裡選 Instagram，再選限時動態或貼文。');navigator.share({files:[F]}).catch(()=>{});return}
    if(OWN){const u=document.createElement('a');u.href=URL.createObjectURL(F);u.download='我的神獸_'+A[n][0]+'.jpg';u.click();m('圖卡已下載。在 IG 按「建立」，選這張圖就能發文。');return}
    m('請先長按上面的圖片儲存，再到 IG 選這張圖發文。')};
+  /* 電腦：FB 用獨立視窗的分享版面；視窗被擋時照原連結開新分頁 */
+  if(!touch)$('fb').onclick=e=>{const w=window.open($('fb').href+'&display=popup','fbshare','width=720,height='+Math.min(820,screen.availHeight-80)+',left=80,top=20,resizable=yes,scrollbars=yes');if(w){e.preventDefault();w.focus()}};
   /* 手機：一顆按鈕叫出系統分享選單；電腦：直接顯示各平台按鈕 */
   if(OWN&&navigator.share&&matchMedia('(pointer:coarse)').matches){$('go').hidden=false;$('go').onclick=()=>navigator.share({title:'我的神獸原形是'+A[n][0],text:cap(p),url:LK(p)}).catch(()=>{})}
   $('copy').onclick=()=>cp('已複製，可以貼到 LINE 或貼文裡。');
