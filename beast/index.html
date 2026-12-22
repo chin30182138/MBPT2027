@@ -65,6 +65,7 @@ svg{display:block;width:100%}
 .share{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(18px,4vw,36px);align-items:center;text-align:left;background:var(--deep);border-radius:18px;padding:20px;margin-top:26px}
 .share img{display:block;width:100%;border-radius:10px;aspect-ratio:4/5;background:#7a1730}.share h2{font-size:26px;margin-bottom:6px}
 .tg{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;font-weight:700}.tg input{width:22px;height:22px;accent-color:#f0d79f}
+.tl{display:block;font-weight:700;margin-top:16px}#tx{width:100%;border:0;border-radius:12px;padding:12px 14px;font:16px/1.6 inherit;font-family:inherit;background:#fffaf0;color:#2b1218;resize:vertical;-webkit-user-select:text;user-select:text}
 .sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:16px}
 .sb>*{display:grid;place-content:center;min-height:48px;border-radius:12px;padding:8px 12px;font-weight:700;text-decoration:none;text-align:center;color:#fff}
 .sb .fb{background:#1461cc}.sb .ig{background:#c22a68}.sb .th{background:#111}.sb .sv,.sb .cp{background:var(--gold);color:#4a0c1c}
@@ -258,11 +259,17 @@ function draw(){
   <div class="read"><div><h3>你的強項</h3><p>${a[2]}</p></div><div><h3>容易忽略的</h3><p>${a[3]}</p></div><div><h3>你站的位置</h3><p>${r[2]}${r[3]}</p></div><div><h3>現在可以做的</h3><p>${a[4]}</p></div></div>
   <div class="share"><img id="si" alt="分享圖：${name(p)}"><div><h2>分享我的神獸</h2><p>長按圖片就能存下來。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.hide?'':'checked'}>把我問的事一起放上去</label>`:''}
   <div class="sb"><button class="sv" id="ws" hidden>直接分享圖片</button><a class="fb" id="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(LK(p))}">分享到 FB</a><a class="ig" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a><a class="th" id="th" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(cap(p)+'\n'+LK(p))}">脆 Threads</a><button class="cp" id="copy">複製文字</button><button class="sv" id="sv" hidden>下載圖片</button></div>
+  <label class="tl" for="tx">貼文文字</label><textarea id="tx" readonly rows="6">${esc(cap(p)+'\n'+LK(p))}</textarea>
   <p class="note" id="cm" aria-live="polite">按 FB 會帶入你的神獸封面，再貼上已複製的文字，就會出現你問的事。發 IG 請先存圖。</p></div></div>
   <div class="acts"><button class="btn" id="again">換一件事再抽</button><a class="btn alt" href="#join">想學得更深入</a></div>`;
   if($('sq'))$('sq').onchange=e=>{S.hide=!e.target.checked;draw();$('sq').focus({preventScroll:true})};
-  const say=t=>$('cm').textContent=t,cp=async ok=>{try{await navigator.clipboard.writeText(cap(p)+'\n'+LK(p));say(ok)}catch{const t=document.createElement('textarea');t.value=cap(p)+'\n'+LK(p);document.body.append(t);t.select();let k=false;try{k=document.execCommand('copy')}catch{}t.remove();say(k?ok:'這個瀏覽器不能複製，請改用截圖')}};
-  $('ig').onclick=()=>{cp('文字已複製。到 IG 新增貼文，選剛存的圖片，再貼上文字。')};$('fb').onclick=()=>{cp('結果文字已複製。在 FB 分享視窗貼上文字，再按發佈。')};
+  const say=t=>$('cm').textContent=t,cp=ok=>{
+   /* 先同步複製，再讓連結跳轉；手機切到 FB 後網頁就不能再複製 */
+   const t=$('tx');let k=false;t.focus({preventScroll:true});t.select();t.setSelectionRange(0,t.value.length);try{k=document.execCommand('copy')}catch{}t.blur();
+   if(k)return say(ok);
+   const no=()=>say('沒有自動複製成功，請長按上面的文字，選「全選」再「複製」。');
+   if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>say(ok),no);else no()};
+  $('ig').onclick=()=>{cp('文字已複製。到 IG 新增貼文，選剛存的圖片，再貼上文字。')};$('fb').onclick=()=>{cp('文字已複製。到 FB 的「留個話吧」長按，選「貼上」。')};
   $('copy').onclick=()=>cp('已複製，可以貼到 LINE 或貼文裡。');
   poster(p).then(c=>{const im=$('si');if(!im||S.pick!==p)return;im.src=c.toDataURL('image/jpeg',.92);
    if(OWN&&navigator.canShare)c.toBlob(x=>{const fs=[new File([x],'beast.jpg',{type:'image/jpeg'})],b=$('ws');if(!b||S.pick!==p||!navigator.canShare({files:fs}))return;b.hidden=false;b.onclick=()=>navigator.share({files:fs,text:cap(p)+'\n'+LK(p)}).catch(()=>{})},'image/jpeg',.92);
