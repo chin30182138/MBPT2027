@@ -28,6 +28,7 @@ svg{display:block;width:100%}
 <style>
 #game{background:var(--wine);color:#fff;text-align:center;padding-top:clamp(24px,4vw,44px);min-height:min(100vh,820px)}
 #game h1{font-size:clamp(32px,7vw,52px)}
+.cnt{display:inline-block;margin:14px 0 0;background:var(--deep);border-radius:99px;padding:6px 18px;font-size:16px}.cnt b{color:var(--gold);font-size:20px;font-variant-numeric:tabular-nums}
 .sub{color:#f6dcc9;margin-top:8px}
 .crowd{display:flex;justify-content:center;align-items:flex-end;max-width:640px;margin:18px auto 0}
 .crowd svg{width:27%;margin:0 -1.2%}.crowd svg:nth-child(2),.crowd svg:nth-child(3){width:31%}
@@ -77,6 +78,7 @@ svg{display:block;width:100%}
 <section id="game" class="band">
   <div id="ask">
     <h1>抽三張牌，<br>現出你的神獸原形</h1>
+    <p class="cnt" id="cnt" hidden></p>
     <p class="sub">心裡想一件事，看看此刻的你是狐狸、獅子，還是貓頭鷹</p>
     <div class="crowd" id="crowd" aria-hidden="true"></div>
     <form class="table" id="form">
@@ -84,7 +86,7 @@ svg{display:block;width:100%}
       <input id="q" maxlength="60" autocomplete="off" placeholder="例如：要不要跟主管談調職">
       <div class="chips" id="chips" aria-label="常見的事情"></div>
       <button class="btn" type="submit">開始抽牌</button>
-      <p class="note">也可以放在心裡不寫。你寫的內容只留在自己的手機或電腦，除非你自己分享出去。</p>
+      <p class="note">也可以放在心裡不寫。你寫的內容只留在自己的手機或電腦，除非你自己分享出去。遊戲只統計人數和次數。</p>
     </form>
   </div>
   <div id="deal" hidden>
@@ -256,7 +258,7 @@ function draw(){
  if(S.step===3){
   const p=S.pick,n=an(p),a=A[n],r=RO[p[2]],b=BR[p[0]];
   $('res').innerHTML=`<p class="asked">${S.q?'面對「'+esc(S.q)+'」，':''}你的神獸原形是</p>
-  <div class="win"><div class="port">${pic(n,1)}</div><div><h1 id="rt" tabindex="-1">${name(p)}</h1><p>${a[1]}${b.yy==='陽'?'你的反應比較外放，旁人很快就看得出來。':'你的反應比較內斂，旁人不一定看得出來。'}</p>
+  <div class="win"><div class="port">${pic(n,1)}</div><div><h1 id="rt" tabindex="-1">${name(p)}</h1><p class="cnt" id="nth" style="margin:0 0 12px" hidden></p><p>${a[1]}${b.yy==='陽'?'你的反應比較外放，旁人很快就看得出來。':'你的反應比較內斂，旁人不一定看得出來。'}</p>
   <div class="three">${ORD.map(s=>`<span>${ST[s][0]}　${face(s,p[s])[0]}</span>`).join('')}</div></div></div>
   <div class="read"><div><h3>你的強項</h3><p>${a[2]}</p></div><div><h3>容易忽略的</h3><p>${a[3]}</p></div><div><h3>你站的位置</h3><p>${r[2]}${r[3]}</p></div><div><h3>現在可以做的</h3><p>${a[4]}</p></div></div>
   <div class="share"><img id="si" alt="分享圖：${name(p)}"><div><h2>分享我的神獸</h2><p>朋友會看到你的神獸，點進去就能抽自己的。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.hide?'':'checked'}>把我問的事一起放上去</label>`:''}
@@ -278,10 +280,14 @@ function draw(){
   let F=null;const touch=matchMedia('(pointer:coarse)').matches;
   $('ig').onclick=e=>{const m=t=>$('im').textContent=t;
    if(!F){e.preventDefault();return m('圖片還在準備，請過一秒再按一次。')}
-   /* IG 只收圖片：手機把圖卡交給系統選單，電腦下載圖卡並打開 IG */
-   if(OWN&&touch&&navigator.canShare&&navigator.canShare({files:[F]})){e.preventDefault();m('請在選單裡選 Instagram，再選限時動態或貼文。');navigator.share({files:[F]}).catch(()=>{});return}
-   if(OWN){const u=document.createElement('a');u.href=URL.createObjectURL(F);u.download='我的神獸_'+A[n][0]+'.jpg';u.click();m('圖卡已下載。在 IG 按「建立」，選這張圖就能發文。');return}
-   m('請先長按上面的圖片儲存，再到 IG 選這張圖發文。')};
+   /* IG 沒有網頁發文功能、只收圖片：能叫出系統選單就直接帶圖，其餘情況顯示圖卡和步驟 */
+   e.preventDefault();
+   const guide=()=>{const li=a=>'<ol style="margin:12px 0 0;padding-left:1.4em">'+a.map(t=>'<li style="margin:6px 0">'+t+'</li>').join('')+'</ol>';
+    $('dp').innerHTML=`<img alt="神獸圖卡" src="${$('si').src}" style="display:block;width:100%;max-height:46vh;object-fit:contain;background:#560d20">`;$('dn').textContent='把圖卡發到 IG';
+    $('db').innerHTML=(touch?li(['<b>長按上面的圖片</b>，選「儲存圖片」','按下面的按鈕打開 Instagram','按「＋」，選剛存的圖，發貼文或限時動態']):li([OWN?'圖卡已下載到電腦的「下載」資料夾':'在上面的圖片按右鍵，選「另存圖片」','按下面的按鈕打開 Instagram 並登入','按左邊的「建立」，把圖卡拖進去，再按「分享」']))+'<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/" style="display:grid;place-content:center;margin-top:16px;text-decoration:none">打開 Instagram</a>';$('dlg').showModal();$('dlg').scrollTop=0};
+   if(OWN&&touch&&navigator.canShare&&navigator.canShare({files:[F]})){navigator.share({files:[F]}).catch(x=>{if(x.name!=='AbortError')guide()});return}
+   if(OWN&&!touch){const u=document.createElement('a');u.href=URL.createObjectURL(F);u.download='我的神獸_'+A[n][0]+'.jpg';u.click()}
+   guide()};
   /* 電腦：FB 用獨立視窗的分享版面；視窗被擋時照原連結開新分頁 */
   if(!touch)$('fb').onclick=e=>{const w=window.open($('fb').href+'&display=popup','fbshare','width=720,height='+Math.min(820,screen.availHeight-80)+',left=80,top=20,resizable=yes,scrollbars=yes');if(w){e.preventDefault();w.focus()}};
   /* 手機：一顆按鈕叫出系統分享選單；電腦：直接顯示各平台按鈕 */
@@ -315,14 +321,22 @@ async function poster(p){
  L.forEach((t,i)=>T(t,984+i*54,'400 38px '+SA,'#fff'));
  ORD.forEach((s,k)=>{const v=p[s],X=130+k*280;x.fillStyle='#fffaf0';x.beginPath();x.roundRect(X,1086,260,84,16);x.fill();x.font='700 36px '+SA;x.fillStyle='#560d20';x.fillText(ST[s][0]+'　'+face(s,v)[0],X+130,1141)});
  T('換你抽，你是什麼神獸？',1234,'700 38px '+SA,'#f0d79f');T('mbpt-2027.vercel.app/beast',1288,'700 34px '+SA,'#fff');return c}
+/* 計數器：只在正式網站運作。players＝不同裝置數，draws＝完成抽牌次數 */
+const CB='https://abacus.jasoncameron.dev/',CN='mbpt-2027.vercel.app/',LIVE=OWN&&location.hostname.endsWith('.vercel.app');
+const cnt=async(op,k)=>{if(!LIVE)return null;try{const x=await fetch(CB+op+'/'+CN+k,{signal:AbortSignal.timeout(6000)});if(!x.ok)return null;const v=(await x.json()).value;return Number.isFinite(v)?v:null}catch{return null}};
+const N={p:null,d:null},showN=()=>{const c=$('cnt');c.hidden=!(N.p>0);if(N.p>0)c.innerHTML=`已有 <b>${N.p.toLocaleString()}</b> 人現出原形${N.d>0?`，共抽了 <b>${N.d.toLocaleString()}</b> 次`:''}`};
+const loadN=async()=>{[N.p,N.d]=await Promise.all([cnt('get','beast-players'),cnt('get','beast-draws')]);showN()};
+const played=async()=>{let first=false;try{first=!localStorage.getItem('mbpt-beast-counted');if(first)localStorage.setItem('mbpt-beast-counted','1')}catch{}
+ const [d,p]=await Promise.all([cnt('hit','beast-draws'),first?cnt('hit','beast-players'):null]);
+ if(d)N.d=d;if(p){N.p=p;const e=$('nth');if(e){e.textContent=`你是第 ${p.toLocaleString()} 位現出原形的人！`;e.hidden=false}}showN()};
 const top0=()=>$('game').scrollIntoView({block:'start'});
-function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})}else{const d=new Date();log.unshift({q:S.q,p:S.pick,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,10);save();hist();draw();$('rt').focus({preventScroll:true})}top0()}
+function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})}else{const d=new Date();log.unshift({q:S.q,p:S.pick,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,10);save();hist();draw();played();$('rt').focus({preventScroll:true})}top0()}
 $('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];draw()};
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;S.q=$('q').value}};
 $('q').oninput=()=>S.q=$('q').value;
 $('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value.trim();S.step=0;S.pick=[];deal();top0();$('dt').focus({preventScroll:true})};
 $('clr').onclick=()=>{log=[];save();hist()};
-const start=d=>{if(d&&d.S&&d.v===2){S=d.S;$('q').value=S.q}drawDex();hist();draw()};
+const start=d=>{if(d&&d.S&&d.v===2){S=d.S;$('q').value=S.q}drawDex();hist();draw();loadN()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,v:2}));h?.ready?h.ready(start):start(h?.data);
 }
 </script>
