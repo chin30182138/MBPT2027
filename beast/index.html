@@ -59,6 +59,7 @@ svg{display:block;width:100%}
 .port{border-radius:24px;overflow:hidden;border:6px solid var(--gold);animation:pop .5s}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .win h1{margin:4px 0 12px}
+.rar{display:inline-block;margin:0 0 12px;background:var(--gold);color:#560d20;border-radius:99px;padding:5px 18px;font-size:17px;font-weight:700}
 .three{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .three span{background:#fffaf0;color:#560d20;border-radius:8px;padding:4px 12px;font-weight:700}
 .read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;text-align:left;margin-top:26px;border-radius:18px;overflow:hidden}
@@ -118,7 +119,7 @@ dialog .btn{margin-top:18px;width:100%;background:#7a1730;color:#fff}
 footer{background:var(--deep);color:#f6dcc9;text-align:center;padding:28px 16px}
 </style>
 <section class="band" id="dex"><div class="in">
-  <h2>三十種動物圖鑑</h2><p style="margin-top:8px">你抽到哪一隻？點一下，看看每隻動物的強項和罩門。</p>
+  <h2>三十種動物圖鑑</h2><p style="margin-top:8px">每款動物出現的機會不同，常見款6種、稀有款24種。點一下，看看每隻動物的強項和罩門。</p>
   <div id="rows" style="margin-top:24px"></div>
 </div></section>
 <section class="band"><div class="in">
@@ -126,7 +127,7 @@ footer{background:var(--deep);color:#f6dcc9;text-align:center;padding:28px 16px}
   <div class="care">
     <div><h3>看的是這件事，不是一輩子</h3><p>換一件事，或過一段時間再抽，動物不同很正常。它說的是你此刻的態度，不替你的個性定型。</p></div>
     <div><h3>一件事抽一次就好</h3><p>先看這隻動物提醒了什麼。等情況有變化，再為同一件事重抽。</p></div>
-    <div><h3>牌是隨機洗的</h3><p>每一輪牌都會重新洗過，每張機會相同。這是陪你換個角度想事情的遊戲，醫療、法律與投資決定請找專業人士。</p></div>
+    <div><h3>牌是隨機洗的</h3><p>每一輪牌都會重新洗過，每張牌機會相同；有些動物對應的牌比較多，所以比較常出現。這是陪你換個角度想事情的遊戲，醫療、法律與投資決定請找專業人士。</p></div>
   </div>
   <div id="hb" hidden style="margin-top:44px"><h2>我抽過的動物</h2><ul id="hist"></ul><button class="btn" id="clr" style="margin-top:16px;background:var(--soft);color:var(--ink)">清除紀錄</button></div>
 </div></section>
@@ -228,7 +229,7 @@ const pic=(n,label)=>`<svg viewBox="0 0 200 200" ${label?`role="img" aria-label=
 const back=`<svg viewBox="0 0 72 106" aria-hidden="true">${P('M36 18L58 53L36 88L14 53Z','none','#f0d79f',2)+P('M36 30L50 53L36 76L22 53Z','#7a1730','#f0d79f',1.5)+C(36,53,5,'#f0d79f')+[[8,8],[64,8],[8,98],[64,98]].map(([x,y])=>C(x,y,3,'#f0d79f')).join('')}</svg>`;
 /* ---------- 靜態說明 ---------- */
 $('crowd').innerHTML=[0,16,21,25].map(bare).join('');
-$('chips').innerHTML=['工作上的決定','一段感情','和家人的溝通','要不要換跑道','人際上的誤會'].map(t=>`<button type="button">${t}</button>`).join('');
+$('chips').innerHTML=['工作上的決定','一段感情','和家人的溝通','要不要換跑道','人際上的誤會','親密關係'].map(t=>`<button type="button">${t}</button>`).join('');
 const drawDex=me=>$('rows').innerHTML='<div class="five">'+A.map((a,i)=>`<button data-n="${i}" class="${me===i?'me':''}">${pic(i)}${a[0]}</button>`).join('')+'</div>';
 $('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,a=A[n];$('dp').innerHTML=pic(n);$('dn').textContent=a[0];$('db').innerHTML=`<p>${a[1]}</p><p><b>強項</b>　${a[2]}</p><p><b>罩門</b>　${a[3]}</p>`;$('dlg').showModal()};
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
@@ -242,6 +243,8 @@ const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=rnd(i
 const face=(s,v)=>s===0?[BR[v].b,BR[v].yy==='陽'?'外放':'內斂']:s===1?[BE[v][0],BE[v][1]]:[RO[v][0],RO[v][1]];
 const mean=(s,v)=>s===0?`<b>${BR[v].b}</b>。${EL[BR[v].el][1]}。${BR[v].yy==='陽'?'反應比較外放。':'反應比較內斂。'}`:s===1?`<b>${BE[v][0]}</b>，${BE[v][1]}。${BE[v][2]}。`:`<b>${RO[v][0]}</b>。${RO[v][2]}`;
 const an=p=>p[1]*5+EK.indexOf(BR[p[0]].el),name=p=>RO[p[2]][1]+A[an(p)][0];
+/* 稀有度：依目前隨機抽牌算出。30 種動物中，每種風格各有 1 種由四張本質牌對應（1/18），其餘 24 種由兩張對應（1/36） */
+const rare=p=>an(p)%5===2?['常見款',18]:['稀有款',36],rtx=p=>`${rare(p)[0]}！平均約${rare(p)[1]}次出現1次`;
 const KEY='mbpt-beast-log';let log=[];try{log=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log))}catch{}};
 const hist=()=>{$('hb').hidden=!log.length;$('hist').innerHTML=log.map(h=>`<li><b>${esc(name(h.p))}</b>　${esc(h.q||'放在心裡的事')}<small>${esc(h.d)}　${ORD.map(s=>face(s,h.p[s])[0]).join('、')}</small></li>`).join('')};
@@ -268,9 +271,10 @@ function draw(){
  if(S.step===3){
   const p=S.pick,n=an(p),a=A[n],r=RO[p[2]],b=BR[p[0]];
   $('res').innerHTML=`<p class="asked">${S.q?'面對「'+esc(S.q)+'」，':''}你的神獸原形是</p>
-  <div class="win"><div class="port">${pic(n,1)}</div><div><h1 id="rt" tabindex="-1">${name(p)}</h1><p class="cnt" id="nth" style="margin:0 0 12px" hidden></p><p>${a[1]}${b.yy==='陽'?'你的反應比較外放，旁人很快就看得出來。':'你的反應比較內斂，旁人不一定看得出來。'}</p>
+  <div class="win"><div class="port">${pic(n,1)}</div><div><h1 id="rt" tabindex="-1">${name(p)}</h1><p class="rar">${rtx(p)}</p><p class="cnt" id="nth" style="margin:0 0 12px" hidden></p><p>${a[1]}${b.yy==='陽'?'你的反應比較外放，旁人很快就看得出來。':'你的反應比較內斂，旁人不一定看得出來。'}</p>
   <div class="three">${ORD.map(s=>`<span>${ST[s][0]}　${face(s,p[s])[0]}</span>`).join('')}</div></div></div>
   <div class="read"><div><h3>你的強項</h3><p>${a[2]}</p></div><div><h3>容易忽略的</h3><p>${a[3]}</p></div><div><h3>你站的位置</h3><p>${r[2]}${r[3]}</p></div><div><h3>現在可以做的</h3><p>${a[4]}</p></div></div>
+  ${PV()?'<p class="asked" id="pv" style="margin-top:20px">這裡看的是你面對這件事的態度，不替你們的關係或身體狀況下結論。身體有困擾，請找醫師談。</p>':''}
   <div class="share"><img id="si" alt="分享圖：${name(p)}"><div><h2>分享我的神獸</h2><p>朋友會看到你的神獸，點進去就能抽自己的。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.hide?'':'checked'}>把我問的事一起放上去</label>`:''}
   <button class="btn" id="go" hidden>分享給朋友</button>
   <div class="sb" id="sb"><a class="fb" target="_blank" rel="noopener" id="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(LK(p))}">Facebook</a><a class="ln" target="_blank" rel="noopener" id="ln" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(LK(p))}&text=${encodeURIComponent(cap(p))}">LINE</a><a class="th" id="th" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(cap(p)+'\n'+LK(p))}">脆 Threads</a><a class="ig" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">IG</a></div>
@@ -312,11 +316,13 @@ function draw(){
 }
 const OWN=self===top&&/^https?:$/.test(location.protocol),URL0='https://mbpt-2027.vercel.app/beast',DL=(async()=>{try{return await window.claude?.use?.('downloads')}catch{return null}})();
 const LK=p=>URL0+'/s/'+(an(p)+1);
+/* 私密題目：分享時預設不帶出所問的事，結果頁加提醒 */
+const PV=()=>/親密關係|性能力/.test(S.q);
 const QQ=()=>S.hide?'':S.q;
-const cap=p=>{const a=A[an(p)];return`${QQ()?'我問：'+QQ()+'\n神獸原形是：':'我現出原形了！原來我是一隻'}【${name(p)}】\n\n強項：${a[2]}\n罩門：${a[3]}\n\n換你抽，你是什麼神獸？ #MBPT神獸人格`};
+const cap=p=>{const a=A[an(p)];return`${QQ()?'我問：'+QQ()+'\n神獸原形是：':'我現出原形了！原來我是一隻'}【${name(p)}】\n${rtx(p)}\n\n強項：${a[2]}\n罩門：${a[3]}\n\n換你抽，你是什麼神獸？ #MBPT神獸人格`};
 async function poster(p){
  const n=an(p),a=A[n],c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;
- const SF='"Noto Serif TC",serif',SA='"Noto Sans TC",sans-serif',all='我現出原形了！原來我是神獸人格學MBPT你什麼換抽？，問：「」的神獸原形是'+QQ()+name(p)+a[1]+a[2]+p.map((v,s)=>face(s,v)[0]+ST[s][0]).join('');
+ const SF='"Noto Serif TC",serif',SA='"Noto Sans TC",sans-serif',all='我現出原形了！原來我是神獸人格學MBPT你什麼換抽？，問：「」的神獸原形是'+QQ()+rtx(p)+name(p)+a[1]+a[2]+p.map((v,s)=>face(s,v)[0]+ST[s][0]).join('');
  try{await Promise.race([Promise.all([document.fonts.load('900 90px '+SF,all),document.fonts.load('400 38px '+SA,all),document.fonts.load('700 38px '+SA,all)]),new Promise(r=>setTimeout(r,4000))])}catch{}
  const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(pic(n).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" '));await im.decode();
  const T=(t,y,f,k)=>{x.font=f;x.fillStyle=k;x.fillText(t,540,y)};
@@ -326,6 +332,7 @@ async function poster(p){
   Q.forEach((t,i)=>T(t,118+i*60,'700 44px '+SA,'#f0d79f'));H=Q.length*60+4}
  T(q?'我的神獸原形是':'我現出原形了！原來我是',122+H,'700 42px '+SA,'#f6dcc9');const w=620-H,px=540-w/2,py=164+H;
  x.save();x.beginPath();x.roundRect(px,py,w,w,48);x.clip();x.drawImage(im,px,py,w,w);x.restore();x.lineWidth=12;x.beginPath();x.roundRect(px,py,w,w,48);x.stroke();
+ x.font='700 34px '+SA;const rw=x.measureText(rtx(p)).width+64;x.fillStyle='#f0d79f';x.beginPath();x.roundRect(540-rw/2,740,rw,58,29);x.fill();T(rtx(p),781,'700 34px '+SA,'#560d20');
  T(name(p),908,'900 96px '+SF,'#fff');
  x.font='400 38px '+SA;let L=[''];for(const ch of a[1]){if(x.measureText(L.at(-1)+ch).width>860&&!'，。、'.includes(ch))L.push('');L[L.length-1]+=ch}
  L.forEach((t,i)=>T(t,984+i*54,'400 38px '+SA,'#fff'));
@@ -344,7 +351,7 @@ function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})
 $('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0||mix)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];draw()};
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;S.q=$('q').value}};
 $('q').oninput=()=>S.q=$('q').value;
-$('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value.trim();S.step=0;S.pick=[];deal();top0();$('dt').focus({preventScroll:true})};
+$('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value.trim();S.hide=PV();S.step=0;S.pick=[];deal();top0();$('dt').focus({preventScroll:true})};
 $('clr').onclick=()=>{log=[];save();hist()};
 const start=d=>{if(d&&d.S&&d.v===2){S=d.S;$('q').value=S.q}drawDex();hist();draw();loadN()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,v:2}));h?.ready?h.ready(start):start(h?.data);
