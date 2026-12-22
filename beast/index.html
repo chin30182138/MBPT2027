@@ -68,7 +68,9 @@ svg{display:block;width:100%}
 .tl{display:block;font-weight:700;margin-top:16px}#tx{width:100%;border:0;border-radius:12px;padding:12px 14px;font:16px/1.6 inherit;font-family:inherit;background:#fffaf0;color:#2b1218;resize:vertical;-webkit-user-select:text;user-select:text}
 .sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:16px}
 .sb>*{display:grid;place-content:center;min-height:48px;border-radius:12px;padding:8px 12px;font-weight:700;text-decoration:none;text-align:center;color:#fff}
-.sb .fb{background:#1461cc}.sb .ig{background:#c22a68}.sb .th{background:#111}.sb .sv,.sb .cp{background:var(--gold);color:#4a0c1c}
+.sb .fb{background:#1461cc}.sb .ig{background:#c22a68}#sb{grid-template-columns:repeat(3,minmax(0,1fr))}#sb a{padding:8px 4px;font-size:15px}
+.sb .ln{background:#067a3a}.share #go{width:100%;margin-top:14px;min-height:56px;font-size:20px}.share details{margin-top:14px}.share summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold);text-decoration:underline}#tx{margin-top:12px}
+.sb .th{background:#111}.sb .sv,.sb .cp{background:var(--gold);color:#4a0c1c}
 @media(max-width:560px){.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:240px;margin:auto}.win,.read{grid-template-columns:minmax(0,1fr)}.port{max-width:250px;margin:auto}.win{text-align:center}.three{justify-content:center}.card{width:66px;height:96px}#cards{gap:8px}}
 </style>
 <main>
@@ -257,10 +259,13 @@ function draw(){
   <div class="win"><div class="port">${pic(n,1)}</div><div><h1 id="rt" tabindex="-1">${name(p)}</h1><p>${a[1]}${b.yy==='陽'?'你的反應比較外放，旁人很快就看得出來。':'你的反應比較內斂，旁人不一定看得出來。'}</p>
   <div class="three">${ORD.map(s=>`<span>${ST[s][0]}　${face(s,p[s])[0]}</span>`).join('')}</div></div></div>
   <div class="read"><div><h3>你的強項</h3><p>${a[2]}</p></div><div><h3>容易忽略的</h3><p>${a[3]}</p></div><div><h3>你站的位置</h3><p>${r[2]}${r[3]}</p></div><div><h3>現在可以做的</h3><p>${a[4]}</p></div></div>
-  <div class="share"><img id="si" alt="分享圖：${name(p)}"><div><h2>分享我的神獸</h2><p>長按圖片就能存下來。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.hide?'':'checked'}>把我問的事一起放上去</label>`:''}
-  <div class="sb"><button class="sv" id="ws" hidden>直接分享圖片</button><a class="fb" id="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(LK(p))}">分享到 FB</a><a class="ig" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a><a class="th" id="th" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(cap(p)+'\n'+LK(p))}">脆 Threads</a><button class="cp" id="copy">複製文字</button><button class="sv" id="sv" hidden>下載圖片</button></div>
-  <label class="tl" for="tx">貼文文字</label><textarea id="tx" readonly rows="6">${esc(cap(p)+'\n'+LK(p))}</textarea>
-  <p class="note" id="cm" aria-live="polite">按 FB 會帶入你的神獸封面，再貼上已複製的文字，就會出現你問的事。發 IG 請先存圖。</p></div></div>
+  <div class="share"><img id="si" alt="分享圖：${name(p)}"><div><h2>分享我的神獸</h2><p>朋友會看到你的神獸，點進去就能抽自己的。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.hide?'':'checked'}>把我問的事一起放上去</label>`:''}
+  <button class="btn" id="go" hidden>分享給朋友</button>
+  <div class="sb" id="sb"><a class="fb" target="_blank" rel="noopener" id="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(LK(p))}">Facebook</a><a class="ln" target="_blank" rel="noopener" id="ln" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(LK(p))}&text=${encodeURIComponent(cap(p))}">LINE</a><a class="th" id="th" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(cap(p)+'\n'+LK(p))}">脆 Threads</a></div>
+  <details><summary>發 IG、存圖片或複製文字</summary>
+  <div class="sb"><button class="sv" id="ws" hidden>分享圖片</button><button class="sv" id="sv" hidden>下載圖片</button><a class="ig" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a><button class="cp" id="copy">複製文字</button></div>
+  <textarea id="tx" aria-label="貼文文字" readonly rows="6">${esc(cap(p)+'\n'+LK(p))}</textarea>
+  <p class="note" id="cm" aria-live="polite">長按上面的圖片也可以儲存。</p></details></div></div>
   <div class="acts"><button class="btn" id="again">換一件事再抽</button><a class="btn alt" href="#join">想學得更深入</a></div>`;
   if($('sq'))$('sq').onchange=e=>{S.hide=!e.target.checked;draw();$('sq').focus({preventScroll:true})};
   const say=t=>$('cm').textContent=t,cp=ok=>{
@@ -269,7 +274,9 @@ function draw(){
    if(k)return say(ok);
    const no=()=>say('沒有自動複製成功，請長按上面的文字，選「全選」再「複製」。');
    if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>say(ok),no);else no()};
-  $('ig').onclick=()=>{cp('文字已複製。到 IG 新增貼文，選剛存的圖片，再貼上文字。')};$('fb').onclick=()=>{cp('文字已複製。到 FB 的「留個話吧」長按，選「貼上」。')};
+  $('ig').onclick=()=>{cp('文字已複製。到 IG 新增貼文，選剛存的圖片，再貼上文字。')};
+  /* 手機：一顆按鈕叫出系統分享選單；電腦：直接顯示各平台按鈕 */
+  if(OWN&&navigator.share&&matchMedia('(pointer:coarse)').matches){$('go').hidden=false;$('go').onclick=()=>navigator.share({title:'我的神獸原形是'+A[n][0],text:cap(p),url:LK(p)}).catch(()=>{})}
   $('copy').onclick=()=>cp('已複製，可以貼到 LINE 或貼文裡。');
   poster(p).then(c=>{const im=$('si');if(!im||S.pick!==p)return;im.src=c.toDataURL('image/jpeg',.92);
    if(OWN&&navigator.canShare)c.toBlob(x=>{const fs=[new File([x],'beast.jpg',{type:'image/jpeg'})],b=$('ws');if(!b||S.pick!==p||!navigator.canShare({files:fs}))return;b.hidden=false;b.onclick=()=>navigator.share({files:fs,text:cap(p)+'\n'+LK(p)}).catch(()=>{})},'image/jpeg',.92);
@@ -298,7 +305,7 @@ async function poster(p){
  x.font='400 38px '+SA;let L=[''];for(const ch of a[1]){if(x.measureText(L.at(-1)+ch).width>860&&!'，。、'.includes(ch))L.push('');L[L.length-1]+=ch}
  L.forEach((t,i)=>T(t,984+i*54,'400 38px '+SA,'#fff'));
  ORD.forEach((s,k)=>{const v=p[s],X=130+k*280;x.fillStyle='#fffaf0';x.beginPath();x.roundRect(X,1086,260,84,16);x.fill();x.font='700 36px '+SA;x.fillStyle='#560d20';x.fillText(ST[s][0]+'　'+face(s,v)[0],X+130,1141)});
- T('MBPT神獸人格學　換你抽，你是什麼神獸？',1254,'700 38px '+SA,'#f0d79f');return c}
+ T('換你抽，你是什麼神獸？',1234,'700 38px '+SA,'#f0d79f');T('mbpt-2027.vercel.app/beast',1288,'700 34px '+SA,'#fff');return c}
 const top0=()=>$('game').scrollIntoView({block:'start'});
 function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})}else{const d=new Date();log.unshift({q:S.q,p:S.pick,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,10);save();hist();draw();$('rt').focus({preventScroll:true})}top0()}
 $('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];draw()};
