@@ -47,6 +47,7 @@ svg{display:block;width:100%}
 .card{width:78px;height:112px;border-radius:10px;padding:0;background:#0f4f4a;border:3px solid var(--gold);transition:transform .18s;color:#560d20}
 .card svg{height:100%}
 .card:hover:not(:disabled){transform:translateY(-8px)}
+#cards{position:relative}#cards.mix .card{position:relative;pointer-events:none}
 .card:disabled{cursor:default}.card.dim{opacity:.32}
 .card.up{background:#fffaf0;opacity:1;animation:flip .45s;transform:translateY(-6px)}
 .card.up b{font:900 30px/1.2 "Noto Serif TC",serif;display:block}.card.up span{font-size:13px}
@@ -244,7 +245,15 @@ const an=p=>p[1]*5+EK.indexOf(BR[p[0]].el),name=p=>RO[p[2]][1]+A[an(p)][0];
 const KEY='mbpt-beast-log';let log=[];try{log=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log))}catch{}};
 const hist=()=>{$('hb').hidden=!log.length;$('hist').innerHTML=log.map(h=>`<li><b>${esc(name(h.p))}</b>　${esc(h.q||'放在心裡的事')}<small>${esc(h.d)}　${ORD.map(s=>face(s,h.p[s])[0]).join('、')}</small></li>`).join('')};
-const deal=()=>{S.deck=shuf(ST[cur()][2]);S.open=-1;draw()};
+const deal=()=>{S.deck=shuf(ST[cur()][2]);S.open=-1;draw();mixing()};
+/* 洗牌動畫：收攏、交錯、發回；結果由 shuf() 決定，每一輪、每次按「再洗一次」都重新亂數 */
+let mix=0;
+function mixing(){
+ const box=$('cards'),cs=[...box.children];if(!cs[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const id=++mix,b=box.getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height/2;$('ds').textContent='洗牌中……';box.classList.add('mix');
+ const an=cs.map((c,i)=>{const q=c.getBoundingClientRect(),x=X-q.left-q.width/2,y=Y-q.top-q.height/2,t=(a,d,z)=>`translate(${x+a}px,${y+d}px) rotate(${z}deg)`,w=(i%2?1:-1)*(46+rnd(26));
+  c.style.zIndex=rnd(20);return c.animate([{transform:'none'},{transform:t(0,0,i-5),offset:.22},{transform:t(w,-6,w/9),offset:.38},{transform:t(0,0,0),offset:.52},{transform:t(-w,6,-w/9),offset:.66},{transform:t(0,0,0),offset:.78},{transform:'none'}],{duration:1500,easing:'ease-in-out'}).finished});
+ Promise.all(an).catch(()=>{}).then(()=>{if(id!==mix)return;mix=0;box.classList.remove('mix');cs.forEach(c=>c.style.zIndex='');if(S.step>=0&&S.step<3)$('ds').textContent=ST[cur()][1]})}
 function draw(){
  $('ask').hidden=S.step!==-1;$('deal').hidden=S.step<0||S.step>2;$('res').hidden=S.step!==3;
  if(S.step>=0&&S.step<3){
@@ -252,7 +261,8 @@ function draw(){
   $('slots').innerHTML=ORD.map((i,k)=>{const t=ST[i],v=S.pick[i];if(v==null)return`<div class="slot ${k===S.step?'now':''}">${t[0]}</div>`;const f=face(i,v);return`<div class="slot on ${i?'two':''}"><b>${f[0]}</b>${t[0]}</div>`}).join('');
   $('dt').textContent='抽'+ST[cur()][0]+'牌';$('ds').textContent=ST[cur()][1];
   $('cards').innerHTML=S.deck.map((v,i)=>{const up=S.open===i,f=face(cur(),v);return`<button class="card ${up?'up':S.open>=0?'dim':''}" data-i="${i}" ${S.open>=0?'disabled':''} aria-label="${up?f[0]:'第'+(i+1)+'張牌'}">${up?`<b>${f[0]}</b><span>${f[1]}</span>`:back}</button>`}).join('');
-  $('mean').innerHTML=S.open<0?'':`<p>${mean(cur(),S.deck[S.open])}</p><button class="btn" id="next">${S.step<2?'抽下一張':'現出原形'}</button>`;
+  $('mean').innerHTML=S.open<0?'<button class="btn alt" id="rs">再洗一次</button>':`<p>${mean(cur(),S.deck[S.open])}</p><button class="btn" id="next">${S.step<2?'抽下一張':'現出原形'}</button>`;
+  if(S.open<0)$('rs').onclick=()=>{if(!mix)deal()};
   if(S.open>=0){$('next').onclick=next;$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
  }
  if(S.step===3){
@@ -331,7 +341,7 @@ const played=async()=>{let first=false;try{first=!localStorage.getItem('mbpt-bea
  if(d)N.d=d;if(p){N.p=p;const e=$('nth');if(e){e.textContent=`你是第 ${p.toLocaleString()} 位現出原形的人！`;e.hidden=false}}showN()};
 const top0=()=>$('game').scrollIntoView({block:'start'});
 function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})}else{const d=new Date();log.unshift({q:S.q,p:S.pick,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,10);save();hist();draw();played();$('rt').focus({preventScroll:true})}top0()}
-$('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];draw()};
+$('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0||mix)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];draw()};
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;S.q=$('q').value}};
 $('q').oninput=()=>S.q=$('q').value;
 $('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value.trim();S.step=0;S.pick=[];deal();top0();$('dt').focus({preventScroll:true})};
