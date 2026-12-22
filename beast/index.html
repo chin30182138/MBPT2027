@@ -68,7 +68,7 @@ svg{display:block;width:100%}
 .tl{display:block;font-weight:700;margin-top:16px}#tx{width:100%;border:0;border-radius:12px;padding:12px 14px;font:16px/1.6 inherit;font-family:inherit;background:#fffaf0;color:#2b1218;resize:vertical;-webkit-user-select:text;user-select:text}
 .sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:16px}
 .sb>*{display:grid;place-content:center;min-height:48px;border-radius:12px;padding:8px 12px;font-weight:700;text-decoration:none;text-align:center;color:#fff}
-.sb .fb{background:#1461cc}.sb .ig{background:#c22a68}#sb{grid-template-columns:repeat(3,minmax(0,1fr))}#sb a{padding:8px 4px;font-size:15px}
+.sb .fb{background:#1461cc}.sb .ig{background:#c22a68}#im:empty{display:none}#sb{grid-template-columns:repeat(2,minmax(0,1fr))}#sb a{padding:8px 4px;font-size:15px}
 .sb .ln{background:#067a3a}.share #go{width:100%;margin-top:14px;min-height:56px;font-size:20px}.share details{margin-top:14px}.share summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold);text-decoration:underline}#tx{margin-top:12px}
 .sb .th{background:#111}.sb .sv,.sb .cp{background:var(--gold);color:#4a0c1c}
 @media(max-width:560px){.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:240px;margin:auto}.win,.read{grid-template-columns:minmax(0,1fr)}.port{max-width:250px;margin:auto}.win{text-align:center}.three{justify-content:center}.card{width:66px;height:96px}#cards{gap:8px}}
@@ -261,9 +261,10 @@ function draw(){
   <div class="read"><div><h3>你的強項</h3><p>${a[2]}</p></div><div><h3>容易忽略的</h3><p>${a[3]}</p></div><div><h3>你站的位置</h3><p>${r[2]}${r[3]}</p></div><div><h3>現在可以做的</h3><p>${a[4]}</p></div></div>
   <div class="share"><img id="si" alt="分享圖：${name(p)}"><div><h2>分享我的神獸</h2><p>朋友會看到你的神獸，點進去就能抽自己的。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.hide?'':'checked'}>把我問的事一起放上去</label>`:''}
   <button class="btn" id="go" hidden>分享給朋友</button>
-  <div class="sb" id="sb"><a class="fb" target="_blank" rel="noopener" id="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(LK(p))}">Facebook</a><a class="ln" target="_blank" rel="noopener" id="ln" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(LK(p))}&text=${encodeURIComponent(cap(p))}">LINE</a><a class="th" id="th" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(cap(p)+'\n'+LK(p))}">脆 Threads</a></div>
-  <details><summary>發 IG、存圖片或複製文字</summary>
-  <div class="sb"><button class="sv" id="ws" hidden>分享圖片</button><button class="sv" id="sv" hidden>下載圖片</button><a class="ig" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a><button class="cp" id="copy">複製文字</button></div>
+  <div class="sb" id="sb"><a class="fb" target="_blank" rel="noopener" id="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(LK(p))}">Facebook</a><a class="ln" target="_blank" rel="noopener" id="ln" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(LK(p))}&text=${encodeURIComponent(cap(p))}">LINE</a><a class="th" id="th" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(cap(p)+'\n'+LK(p))}">脆 Threads</a><a class="ig" id="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">IG</a></div>
+  <p class="note" id="im" aria-live="polite"></p>
+  <details><summary>存圖片或複製文字</summary>
+  <div class="sb"><button class="sv" id="ws" hidden>分享圖片</button><button class="sv" id="sv" hidden>下載圖片</button><button class="cp" id="copy">複製文字</button></div>
   <textarea id="tx" aria-label="貼文文字" readonly rows="6">${esc(cap(p)+'\n'+LK(p))}</textarea>
   <p class="note" id="cm" aria-live="polite">長按上面的圖片也可以儲存。</p></details></div></div>
   <div class="acts"><button class="btn" id="again">換一件事再抽</button><a class="btn alt" href="#join">想學得更深入</a></div>`;
@@ -274,12 +275,18 @@ function draw(){
    if(k)return say(ok);
    const no=()=>say('沒有自動複製成功，請長按上面的文字，選「全選」再「複製」。');
    if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>say(ok),no);else no()};
-  $('ig').onclick=()=>{cp('文字已複製。到 IG 新增貼文，選剛存的圖片，再貼上文字。')};
+  let F=null;const touch=matchMedia('(pointer:coarse)').matches;
+  $('ig').onclick=e=>{const m=t=>$('im').textContent=t;
+   if(!F){e.preventDefault();return m('圖片還在準備，請過一秒再按一次。')}
+   /* IG 只收圖片：手機把圖卡交給系統選單，電腦下載圖卡並打開 IG */
+   if(OWN&&touch&&navigator.canShare&&navigator.canShare({files:[F]})){e.preventDefault();m('請在選單裡選 Instagram，再選限時動態或貼文。');navigator.share({files:[F]}).catch(()=>{});return}
+   if(OWN){const u=document.createElement('a');u.href=URL.createObjectURL(F);u.download='我的神獸_'+A[n][0]+'.jpg';u.click();m('圖卡已下載。在 IG 按「建立」，選這張圖就能發文。');return}
+   m('請先長按上面的圖片儲存，再到 IG 選這張圖發文。')};
   /* 手機：一顆按鈕叫出系統分享選單；電腦：直接顯示各平台按鈕 */
   if(OWN&&navigator.share&&matchMedia('(pointer:coarse)').matches){$('go').hidden=false;$('go').onclick=()=>navigator.share({title:'我的神獸原形是'+A[n][0],text:cap(p),url:LK(p)}).catch(()=>{})}
   $('copy').onclick=()=>cp('已複製，可以貼到 LINE 或貼文裡。');
-  poster(p).then(c=>{const im=$('si');if(!im||S.pick!==p)return;im.src=c.toDataURL('image/jpeg',.92);
-   if(OWN&&navigator.canShare)c.toBlob(x=>{const fs=[new File([x],'beast.jpg',{type:'image/jpeg'})],b=$('ws');if(!b||S.pick!==p||!navigator.canShare({files:fs}))return;b.hidden=false;b.onclick=()=>navigator.share({files:fs,text:cap(p)+'\n'+LK(p)}).catch(()=>{})},'image/jpeg',.92);
+  poster(p).then(c=>{const im=$('si');if(!im||S.pick!==p)return;im.src=c.toDataURL('image/jpeg',.92);c.toBlob(x=>{F=new File([x],'beast.jpg',{type:'image/jpeg'})},'image/jpeg',.92);
+   if(OWN&&navigator.canShare)c.toBlob(x=>{const fs=[new File([x],'beast.jpg',{type:'image/jpeg'})],b=$('ws');if(!b||S.pick!==p||!navigator.canShare({files:fs}))return;b.hidden=false;b.onclick=()=>navigator.share({files:fs}).catch(()=>{})},'image/jpeg',.92);
    DL.then(d=>{const b=$('sv');if(!d||!b||S.pick!==p)return;b.hidden=false;b.onclick=()=>c.toBlob(async x=>{try{await d.save({filename:'我的神獸_'+A[n][0]+'.jpg',data:x});say('圖片已儲存')}catch{say('沒有儲存，也可以長按圖片儲存')}},'image/jpeg',.92)})}).catch(()=>say('分享圖沒有產生，請改用截圖'));
   $('again').onclick=()=>{S={step:-1,q:'',pick:[],deck:[],open:-1};$('q').value='';draw();top0();$('q').focus({preventScroll:true})};
   drawDex(n);
