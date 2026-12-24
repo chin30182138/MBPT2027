@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>我和對方是什麼神獸</title>
+<meta property="og:type" content="website"><meta property="og:title" content="我和對方，各是哪一隻神獸？"><meta property="og:description" content="抽三組牌，看看你和老闆、部屬、伴侶或家人現在像哪一種動物，還有怎麼開口比較好談。"><meta property="og:image" content="https://mbpt-2027.vercel.app/beast/thumb.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://mbpt-2027.vercel.app/beast/duo"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="雙人溝通抽牌小遊戲：選擇對方是老闆、部屬、同事、客戶、伴侶、家人、孩子或朋友，替自己、對方和這件事各抽一組三張牌，揭曉各是三十種動物中的哪一種，並得到雙方怎麼互相溝通的建議和一句可以直接用的開場白。酒紅色牌桌配香檳金牌背。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--wine:#7a1730;--deep:#560d20;--gold:#f0d79f;--pine:#0f4f4a;--bg:light-dark(#fff,#1c0a10);--ink:light-dark(#2b1218,#f8ebe4);--soft:light-dark(#f7e6dc,#33131d);--mut:light-dark(#6d4a52,#d3b3b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.gl{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.5vw,38px)}h3{font-size:20px}p{margin:0}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid #ffb84d;outline-offset:3px}
+.btn{min-height:48px;padding:10px 26px;border-radius:99px;background:var(--gold);color:#4a0c1c;font-weight:700;font-size:17px}
+.btn.alt{background:none;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+svg{display:block;width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#game{background:var(--wine);color:#fff;text-align:center;padding-top:clamp(24px,4vw,44px);min-height:min(100vh,820px)}
+#game h1{font-size:clamp(30px,6.6vw,50px)}
+.sub{color:#f6dcc9;margin-top:8px}.note{font-size:14px;color:#ecc9bf;margin-top:14px}
+.pair{display:flex;justify-content:center;align-items:flex-end;max-width:460px;margin:14px auto 0}.pair svg{width:46%}.pair svg:last-child{transform:scaleX(-1)}
+.table{background:var(--deep);border-radius:24px;border-top:6px solid var(--gold);max-width:640px;margin:0 auto;padding:clamp(18px,4vw,32px)}
+.lb{display:block;font-weight:700;font-size:18px;margin-bottom:10px}fieldset{border:0;padding:0;margin:0 0 22px}legend{padding:0;margin:0 auto}
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rel label{position:relative;display:grid;place-content:center;min-height:48px;border-radius:12px;background:#7a1730;font-weight:700;cursor:pointer}
+.rel input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.rel label:has(:checked){background:var(--gold);color:#4a0c1c}.rel label:has(:focus-visible){outline:3px solid #ffb84d;outline-offset:3px}
+#q{width:100%;min-height:52px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:17px;background:#fff;color:#2b1218;margin-bottom:20px}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.dots span{padding:5px 14px;border-radius:99px;background:#7a1730;font-size:15px;color:#f6dcc9}.dots .now{background:var(--gold);color:#4a0c1c;font-weight:700}.dots .ok{background:var(--pine);color:#fff}
+.deck{margin-top:18px;text-align:left}.deck h3{color:var(--gold);font-size:18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.deck h3 small{font:400 14px/1.4 "Noto Sans TC",sans-serif;color:#f6dcc9}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.card{aspect-ratio:72/100;border-radius:8px;padding:0;background:var(--pine);border:2px solid var(--gold);color:#560d20;transition:transform .18s,opacity .2s;overflow:hidden;animation:dl .4s backwards}
+@keyframes dl{from{transform:translateY(-14px) rotate(-4deg);opacity:0}}
+.card svg{height:100%}.card:hover:not(:disabled){transform:translateY(-5px)}.card:disabled{cursor:default}.card.dim{opacity:.28}
+.card.up{background:#fffaf0;opacity:1;animation:flip .45s}.card.up b{font:900 clamp(17px,4.6vw,24px)/1.15 "Noto Serif TC",serif;display:block}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.got{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;text-align:left;margin-top:22px;background:var(--wine);border-radius:18px;padding:14px}.got svg{border-radius:14px}.got h2{font-size:26px}
+#foot{margin-top:20px}
+#res{max-width:940px;margin:auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4vw,24px);margin-top:18px;align-items:start}
+.trio figure{margin:0}.trio .p{border-radius:clamp(14px,3vw,24px);overflow:hidden;border:clamp(3px,.8vw,6px) solid var(--gold)}
+.trio b{display:block;color:var(--gold);margin-bottom:6px;font-size:clamp(15px,3.4vw,20px);overflow-wrap:anywhere}.trio h2{font-size:clamp(17px,4.4vw,28px);margin-top:10px}.trio small{font-size:clamp(13px,2.6vw,15px);color:#f6dcc9;display:block;margin-top:4px}
+.say{background:#fffaf0;color:#2b1218;border-radius:20px;padding:20px clamp(18px,4vw,32px);margin-top:26px;text-align:left}.say h3{color:#7a1730}.say p{font:700 clamp(19px,4.4vw,26px)/1.6 "Noto Serif TC",serif;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;text-align:left}.two>div{background:var(--deep);border-radius:20px;padding:20px 22px}.two h2{font-size:24px;margin-bottom:12px}.two h3{color:var(--gold);font-size:17px;margin-top:14px}.two h3:first-of-type{margin-top:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}.acts a{text-decoration:none;display:grid;place-content:center}
+.share{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(18px,4vw,36px);align-items:center;text-align:left;background:var(--deep);border-radius:20px;padding:20px;margin-top:16px}.share img{display:block;width:100%;border-radius:10px;aspect-ratio:4/5;background:#7a1730}.share h2{font-size:24px;margin-bottom:6px}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.tg input{width:22px;height:22px;accent-color:#f0d79f}
+.sb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.sb>*{display:grid;place-content:center;min-height:48px;border-radius:12px;padding:8px;font-weight:700;text-decoration:none;color:#fff}.fb{background:#1461cc}.ln{background:#067a3a}.th{background:#111}.cp{background:var(--gold);color:#4a0c1c!important}
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:22px}
+#join{background:var(--pine);color:#fff;text-align:center}#join p{max-width:34em;margin:14px auto 0}
+footer{background:var(--deep);color:#f6dcc9;text-align:center;padding:28px 16px}
+@media(max-width:640px){.two,.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:240px;margin:auto}}
+</style>
+<main>
+<section id="game" class="band">
+  <div id="ask">
+    <h1>我和對方，<br>各是哪一隻神獸？</h1>
+    <p class="sub">抽三組牌，看看兩個人現在的樣子，再找出比較好談的說法</p>
+    <div class="pair" id="pair" aria-hidden="true"></div>
+    <form class="table" id="form">
+      <fieldset><legend class="lb">你想和誰溝通？</legend><div class="rel" id="rel"></div></fieldset>
+      <label class="lb" for="q">要談的是哪件事？</label>
+      <input id="q" maxlength="40" autocomplete="off" placeholder="例如：想調整工作分配">
+      <button class="btn" type="submit">開始抽三組牌</button>
+      <p class="note">可以放在心裡不寫，也請不要寫對方的真實姓名。你寫的內容不會送出去。</p>
+    </form>
+  </div>
+  <div id="deal" hidden><div class="dots" id="dots"></div>
+    <h2 id="dt" tabindex="-1"></h2><p class="sub" id="ds"></p>
+    <div class="table" style="margin-top:14px"><div id="decks"></div><div id="foot" aria-live="polite"></div></div>
+  </div>
+  <div id="res" hidden></div>
+</section>
+<section class="band"><div class="in">
+  <h2>看結果時要知道的事</h2>
+  <div class="care">
+    <div><h3>對方那一組，看的是他的心境</h3><p>從卜卦的角度，這一組看的是對方此刻的狀態，還有他在意的事。先當成線索放在心裡，再找機會聽他親口說。</p></div>
+    <div><h3>拿來改變說法，不拿來貼標籤</h3><p>別對他說「你就是這種動物」。把建議用在自己怎麼開口，效果會比較好。</p></div>
+    <div><h3>有些事不該只靠溝通</h3><p>遇到霸凌、騷擾、暴力或違法的要求，請先保護自己，找信任的人或專業單位幫忙。</p></div>
+  </div>
+</div></section>
+<section class="band" id="join"><div class="in">
+  <h2>想知道三組牌怎麼看出彼此的互動？</h2>
+  <p>歡迎加入中華MBPT神獸人格研究學會，跟我們一起學。</p>
+  <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://mbpt-association-tw.vercel.app/association#contact">加入神獸人格學會</a><a class="btn alt" target="_blank" rel="noopener" href="https://mbpt-2027.vercel.app/beast">先玩基本版</a></div>
+</div></section>
+</main>
+<footer>MBPT神獸人格學　創始人 林蔚青<br>中華MBPT神獸人格研究學會</footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---------- 牌義 ---------- */
+const EL={木:['寅卯','向上生長，重視發展與關係，遇事先想怎麼往前走'],火:['巳午','熱情明快，感受來得快，遇事先有反應再整理'],土:['辰戌丑未','踏實包容，重視安全感，遇事先求站穩'],金:['申酉','講原則、重效率，遇事先分清楚對錯與界線'],水:['子亥','聰明流動，善於觀察，遇事先找出路']};
+const BR=[...'子丑寅卯辰巳午未申酉戌亥'].map((b,i)=>({b,el:Object.keys(EL).find(k=>EL[k][0].includes(b)),yy:i%2?'陰':'陽'}));
+const BE=[['青龍','溫和親善','先釋出善意，讓人願意靠近','#cfe8dc'],['朱雀','能言善道','用說的、用表達的來推動事情','#f9d3cb'],['勾陳','穩重固執','慢慢來，認定了就不輕易改變','#f3dfb4'],['螣蛇','靈活多變','想得多、轉得快，總有另一條路','#e3d5ea'],['白虎','果敢直接','不繞圈子，看準就出手','#d5dfe9'],['玄武','深沉內斂','話不多，先觀察、先保留','#b9cde2']];
+const RO=[['父母','守護中的','你把別人的安穩放在前面，忙著照顧、提醒、收拾。','這件事裡，有哪一部分其實可以還給對方自己處理？'],['兄弟','拚搏中的','你身邊有同伴，也有較勁的對象，資源和功勞都得分。','誰是能一起走的人？有沒有先把分工和界線說清楚？'],['子孫','愛玩的','你想用輕鬆、有創意的方式面對，不想被規矩綁住。','這份輕鬆是真的放下，還是在避開該面對的部分？'],['妻財','務實的','你很清楚自己要什麼，在意付出之後能不能有收穫。','除了看得見的好處，這件事對你還有什麼價值？'],['官鬼','扛責任的','你感受到壓力和規範，覺得這件事不能出錯。','這份責任裡，哪些真的是你的，哪些是自己加上去的？']];
+const A=[
+['長頸鹿','站得高、看得遠，溫和地等事情成形。','眼光長遠，不急著跟人爭。','看得太遠，忘了眼前有人在等你回應。','今天先回覆一個一直擱著的人。'],
+['紅鶴','優雅又熱情，喜歡大家一起把氣氛帶起來。','讓人感到溫暖，容易得到支持。','太在意場面，把自己的不舒服藏起來。','找一個信任的人，說出你真正的感受。'],
+['大象','厚道、重情，記得每一份人情。','可靠有耐心，別人放心把事交給你。','什麼都記著，也什麼都揹著。','挑一件不必再揹的舊事，放下它。'],
+['天鵝','水面上從容，水面下努力划。','做事有格調，也守得住原則。','習慣說「我沒事」，讓人以為你不需要幫忙。','開口請人幫一個小忙。'],
+['海豚','聰明又友善，善於讀懂別人的情緒。','化解尷尬，讓對話重新流動。','忙著讓大家開心，忘了問自己要什麼。','先寫下你想要的結果，再去溝通。'],
+['鸚鵡','反應快、學得快，聽到什麼都能說得生動。','善於溝通，把想法傳得出去。','容易重複別人的話，少了自己的判斷。','用一句自己的話，說清楚你的立場。'],
+['孔雀','有才華也敢展現，希望被好好看見。','舞台感強，能帶動別人的熱情。','掌聲少一點，就懷疑自己。','問一位內行人的意見，聽完再回應。'],
+['狐獴','隨時站起來張望，一有動靜就通知大家。','警覺、熱心，消息靈通。','還沒確認就先緊張，也讓旁人跟著慌。','先查證一件事，再轉告別人。'],
+['夜鶯','聲音不大，卻句句唱進重點。','表達精準，能說出別人說不出的話。','對用詞太講究，錯過說話的時機。','把那句想很久的話，今天說出來。'],
+['海獅','愛表演、愛互動，用幽默化解緊張。','親和力強，再僵的場面也能鬆動。','玩笑開得太快，重點被笑聲蓋過。','說完笑話後，補一句認真的話。'],
+['無尾熊','抱住一棵樹就很安心，不愛變動。','專一、有定性，不隨便動搖。','抱得太緊，連更好的樹也不看。','了解一個新選項，看看就好，不必決定。'],
+['駱駝','走得慢，但能走很遠的路。','耐力過人，苦日子也撐得住。','太會撐，忘了補水和休息。','替自己排一段真正的休息時間。'],
+['陸龜','一步一步來，殼裡自有安全感。','穩當、少出錯，經得起時間。','等到萬無一失，機會已經走過。','把第一步縮小到十分鐘就能完成。'],
+['犀牛','皮厚、目標明確，認定了就往前。','意志堅定，不怕閒言閒語。','只看正前方，聽不見旁邊的提醒。','問一個意見不同的人：我漏看了什麼？'],
+['河馬','平時泡在水裡悠哉，底線卻很清楚。','沉得住氣，守得住自己的地盤。','平常不說，一開口就嚇到人。','趁還沒生氣，先說出你的底線。'],
+['變色龍','走到哪裡都能融入，隨環境調整。','適應力強，懂得看場合。','變了太多次，忘記原本的顏色。','列出三件你不願意妥協的事。'],
+['狐狸','腦筋快、點子多，總能找到別人沒看見的路。','機靈應變，困局裡也有辦法。','想得太多，也容易把人想得太複雜。','選最簡單的那個方案先試一次。'],
+['浣熊','好奇心重，什麼都想翻一翻、摸一摸。','善用手邊資源，總能湊出辦法。','攤子開得多，收尾的少。','先把一件做到一半的事收完。'],
+['貓','保持距離，自己決定什麼時候靠近。','獨立敏銳，不容易被牽著走。','忽冷忽熱，讓人猜不透。','直接告訴對方，你現在需要什麼。'],
+['章魚','同時顧好幾條線，一轉身就換了策略。','多工又聰明，能從縫隙中脫身。','每隻手都在忙，心卻不知道在哪。','今天只留兩件要緊的事在手上。'],
+['花豹','安靜靠近，時機一到就全力衝刺。','爆發力強，抓得住機會。','一個人衝得太快，後面沒人跟上。','行動之前，先告訴夥伴你的計畫。'],
+['獅子','氣場強，自然站到前面帶頭。','有膽識，關鍵時刻敢拍板。','面子放得太重，不容易認錯。','先稱讚別人做對的一件事，再給指示。'],
+['棕熊','平常溫吞，要保護的人受威脅就站起來。','力量厚實，讓身邊的人安心。','忍到極限才爆發，力道往往過頭。','把不滿分成小段說，不要一次倒完。'],
+['老鷹','從高處鎖定目標，俯衝時毫不猶豫。','判斷俐落，抓得到重點。','標準太高，看人也太銳利。','給對方一次說明的機會，再下判斷。'],
+['鯊魚','一直往前游，對機會的氣味特別敏感。','行動力強，不容易停滯。','停不下來，把每件事都當成競爭。','先停一天，再做最後決定。'],
+['貓頭鷹','在暗處靜靜看，等到看懂才出聲。','洞察力強，看得見細節。','看懂了卻不說，別人不知道你的想法。','把你觀察到的一件事告訴當事人。'],
+['黑豹','外表冷靜，心裡有一把火。','沉著有魅力，不輕易露底牌。','熱情藏得太深，別人以為你不在乎。','說一句「這件事對我很重要」。'],
+['穿山甲','一有風吹草動，就先把自己捲起來。','謹慎，懂得保護自己。','縮得太久，連好意也擋在外面。','先對一個安全的人打開一點點。'],
+['狼','重紀律、重忠誠，只信任自己的群。','有策略，也守得住承諾。','對圈外的人防心重，容易錯過盟友。','主動認識一位圈外的人。'],
+['鯨魚','心很深，情緒和想法都在水面下。','胸懷寬廣，能承接大局。','潛得太深太久，忘了浮上來換氣。','找個人聊聊，不必有結論。']];
+const EK=Object.keys(EL),FACE='神獸人格';
+/* ---------- 動物插畫 ---------- */
+const K='#2a1b1e',W='#fff',C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,E=(x,y,a,b,f,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${r} ${x} ${y})"/>`,P=(d,f,s,w)=>`<path d="${d}" fill="${f}"${s?` stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`,M=s=>s+`<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`,
+eye=(x,y,r=7,c=K)=>C(x,y,r,c)+C(x+r*.3,y-r*.35,r*.32,W),eyes=(d,y,r=7)=>eye(100-d,y,r)+eye(100+d,y,r),
+ceye=(d,y,c,r=10)=>M(E(100-d,y,r,r*.85,c,12)+E(100-d,y,r*.35,r*.75,K)),
+nose=(y,w=9,c=K)=>P(`M${100-w} ${y}Q100 ${y-6} ${100+w} ${y}Q${100+w*.5} ${y+w} 100 ${y+w}Q${100-w*.5} ${y+w} ${100-w} ${y}Z`,c),
+mouth=(y,w=14,c=K)=>P(`M${100-w} ${y+3}Q${100-w/2} ${y+12} 100 ${y}Q${100+w/2} ${y+12} ${100+w} ${y+3}`,'none',c,3.5),
+body=(f,w=60)=>E(100,205,w,54,f),wh=M(P('M66 118L34 112M66 125L34 128','none','#fff9',2.5)),
+ear3=(f,g)=>M(P('M38 26Q36 70 48 98L96 60Q66 34 38 26Z',f)+P('M48 44Q48 68 56 82L80 62Q64 50 48 44Z',g)),
+bigcat=(f,mz,ec,ear,bd=f)=>body(bd)+M(C(56,56,19,f)+C(56,57,10,ear))+E(100,98,55,53,f)+M(E(86,121,19,15,mz))+E(100,132,13,9,mz)+ceye(24,90,ec)+nose(108,10)+mouth(120)+wh;
+const pea=[-72,-48,-24,0,24,48,72].map(r=>`<g transform="rotate(${r} 100 150)">${E(100,62,19,56,'#1f8a70')+E(100,34,13,17,'#e9b949')+E(100,35,9,12,'#1d6fa5')+C(100,37,5,'#14284b')}</g>`).join('');
+const dots=(a,c,r=5)=>a.map(([x,y])=>C(x,y,r,c)).join('');
+const scales=(()=>{let s='';for(let r=0;r<6;r++)for(let i=-4;i<=4;i++){const x=100+i*24+(r%2?12:0),y=100+r*19;if(Math.abs(x-100)>38+r*8)continue;s+=P(`M${x-15} ${y}Q${x-14} ${y+20} ${x} ${y+28}Q${x+14} ${y+20} ${x+15} ${y}Z`,(r+i)%2?'#a87542':'#96653a','#6f4726',2)}return s})();
+const D=[
+P('M76 205L82 110H118L124 205Z','#f2c257')+P('M84 150l14-6 4 16-14 6ZM104 172l14-4 3 18-15 2ZM82 180l12-2 2 16-14 2Z','#b5713a')+M(E(48,70,22,11,'#e3ab45',18)+E(50,71,13,6,'#f7d9c0',18)+P('M83 50V24','none','#c98d3e',8)+C(83,20,8,'#6e4122'))+E(100,88,38,50,'#f7cd68')+M(E(70,62,8,9,'#c4823f',20))+E(100,58,9,7,'#c4823f')+E(100,122,31,24,'#fdeac0')+M(E(90,116,3,4,'#8a5426'))+eyes(24,84,8)+mouth(128,12,'#8a5426'),
+E(80,200,84,44,'#f07f92')+P('M44 180Q80 160 120 186Q90 206 50 200Z','#e0627a')+P('M126 184C176 150 150 116 122 104C104 94 108 66 116 62','none','#f48fa0',25)+C(110,58,27,'#f48fa0')+P('M92 44C64 44 46 66 48 92C62 90 78 80 94 74Z','#fff1e4')+P('M52 72C47 80 47 88 48 92C58 91 66 87 73 83Q62 78 52 72Z',K)+eye(108,52,6),
+body('#8699ab',66)+M(E(38,90,38,50,'#8ea2b5')+E(42,92,26,37,'#e9b9bd'))+E(100,84,48,50,'#a8bacb')+M(P('M76 116Q66 146 80 158L90 124Z',W))+P('M82 98C82 150 80 180 100 186C124 188 132 170 126 160C116 168 110 160 114 146C118 130 118 114 118 98Z','#a8bacb')+P('M86 126Q98 132 113 127M86 142Q98 148 111 143','none','#7f93a6',3)+eyes(27,82,7),
+E(90,196,84,40,W)+P('M40 176Q80 140 142 178Q104 206 52 200Z','#dfe8ee')+P('M138 180C176 140 128 116 112 96C102 80 104 66 110 60','none',W,24)+C(106,56,25,W)+P('M88 46Q56 54 44 72Q66 78 92 70Z','#f08a2c')+P('M94 40Q80 50 90 70L100 60Z',K)+eye(104,52,5),
+P('M0 160Q25 148 50 160T100 160T150 160T200 160V200H0Z','#8cc6dd')+P('M92 62Q96 32 126 26Q114 46 126 66Z','#3b7ea6')+P('M20 144C34 72 104 44 154 78C172 84 188 92 191 102C182 112 166 112 158 112C142 142 92 152 54 142C46 162 30 172 10 172C20 160 22 152 20 144Z','#4b95bf')+P('M66 134C100 136 134 128 158 112C142 142 92 152 54 142Z','#dff1f7')+P('M106 118Q98 146 78 158Q80 134 86 116Z','#3b7ea6')+P('M156 108Q172 110 188 103','none','#2b5f80',3)+eye(142,90,6),
+E(100,196,58,60,'#2f9e55')+M(E(50,196,20,50,'#2667b8',12))+P('M84 46Q70 18 84 12Q92 26 98 30Q102 8 116 10Q112 28 120 44Z','#e5493a')+C(100,88,54,'#38b364')+M(E(72,92,21,26,W)+P('M58 98Q66 104 78 102','none','#e5493a',2.5))+eyes(27,84,8)+P('M80 88Q84 74 100 74Q116 74 120 88Q122 114 100 134Q78 114 80 88Z','#33302f')+P('M86 104Q100 112 114 104','none','#6d6664',3),
+pea+P('M82 100Q88 140 60 205H140Q112 140 118 100Z','#1d62b0')+P('M100 60V38M92 62L84 42M108 62L116 42','none','#14407a',3)+dots([[100,36],[83,40],[117,40]],'#2fb0a0',5)+E(100,92,27,30,'#2374c8')+M(E(88,88,9,7,W))+eyes(11,88,5)+P('M91 98L109 98L100 114Z','#e9b949'),
+E(100,190,40,64,'#d0a26a')+E(100,200,24,52,'#f1dcb8')+M(P('M66 160Q74 184 92 178','none','#b98a54',11))+M(C(59,70,12,'#6b452b'))+E(100,86,45,44,'#dcb27c')+M(E(79,84,17,13,'#5d3a24',-20))+E(100,110,23,18,'#f3e2c4')+M(C(81,84,8,W))+eyes(18,84,6)+nose(100,7)+mouth(110,9),
+P('M0 172Q100 150 200 170','none','#7b4f31',10)+P('M150 128L196 154L178 168L136 150Z','#87502f')+E(108,118,50,42,'#a8683f')+E(94,130,36,30,'#f6dfc2')+P('M112 100Q160 96 166 138Q130 150 112 122Z','#87502f')+C(76,82,32,'#a8683f')+P('M50 70L20 62L48 84Z','#e6a23c')+P('M48 84L26 96L54 94Z','#cf8a26')+eye(70,76,6)+P('M88 156V168M108 158V168','none','#6b4a35',4)+P('M22 40V16L38 12V34','none','#9b2743',4)+C(17,41,6,'#9b2743')+C(33,35,6,'#9b2743'),
+E(100,206,68,62,'#6f4d3d')+M(P('M44 176Q12 184 14 200H60Z','#5a3c2f'))+M(E(50,98,6,12,'#5a3c2f',20))+E(100,104,50,48,'#80594a')+M(E(84,122,20,15,'#b28a77'))+C(100,44,28,W)+P('M100 16Q80 44 100 72Q120 44 100 16Z','#e5493a')+P('M73 38Q86 44 88 58Q82 64 78 61Q72 50 73 38Z','#2f7fb8')+P('M127 38Q114 44 112 58Q118 64 122 61Q128 50 127 38Z','#e9b949')+eyes(27,96,9)+E(100,108,12,8,K)+mouth(120)+M(P('M72 122L40 118M72 128L42 134','none','#f0dfd4',2.5)),
+body('#87929e',58)+M(C(42,68,32,'#8c97a3')+C(44,70,19,'#f2d9db'))+E(100,98,56,54,'#a3aeb9')+E(100,140,24,12,'#dfe5ea')+eyes(29,88,7)+E(100,106,15,23,'#2b2b33')+E(95,96,4,7,'#5d5d69')+mouth(134,10),
+P('M10 200Q20 110 60 140Q80 156 100 200ZM100 200Q124 156 142 140Q180 110 190 200Z','#c08a4b')+P('M80 200L82 120H118L120 200Z','#d4a263')+M(E(58,54,16,9,'#b98344',30))+E(100,76,37,42,'#dcae70')+P('M76 42Q100 16 124 42Q100 50 76 42Z','#9b6a35')+E(100,116,35,26,'#ecc994')+M(P('M88 110Q84 106 82 112','none','#7a4d26',4)+C(76,76,9,W)+C(78,79,6,K)+P('M65 76Q76 62 88 74Z','#b98344'))+mouth(124,14,'#7a4d26'),
+E(56,170,16,20,'#7d9150')+E(130,170,16,20,'#7d9150')+P('M20 158Q24 62 94 58Q164 62 162 158Z','#8a5e32')+P('M94 58L74 90L94 120L116 90ZM74 90L40 96M116 90L148 96M94 120L78 156M94 120L112 156','#a97843','#5e3d1f',4)+P('M14 154H168','none','#c89a5c',12)+P('M150 160Q152 116 176 112Q198 116 194 138Q188 154 168 164Z','#93a862')+eye(179,128,6)+P('M176 144Q184 147 192 140','none','#53652f',3),
+body('#7f8890',70)+M(P('M52 62Q34 40 44 22Q66 34 70 56Z','#8b959e')+P('M54 54Q44 42 48 32Q58 40 62 52Z','#d9b5b3'))+E(100,88,47,48,'#9ba5ae')+E(100,136,46,34,'#aeb7bf')+M(E(76,140,6,8,'#5f6870'))+P('M80 124Q92 84 104 58Q112 96 120 124Q100 134 80 124Z','#f6ecd8')+P('M90 76Q95 54 101 44Q107 60 110 76Q100 81 90 76Z','#e9dcc1')+eyes(34,88,7)+mouth(154,16,'#5f6870'),
+body('#86707f',74)+M(C(58,42,14,'#8d7787')+C(59,43,7,'#e7b6bd'))+E(100,76,45,42,'#9c8696')+E(100,130,62,42,'#b29bab')+M(E(76,108,8,6,'#5d4a57',-20)+P('M72 150V164H84V152Z',W))+P('M50 140Q100 164 150 140','none','#5d4a57',4)+eyes(24,68,7),
+P('M0 170Q100 160 200 172','none','#7b4f31',12)+P('M46 140C6 142 6 84 42 90C66 96 56 126 40 116','none','#5aa84a',13)+P('M34 142Q60 76 116 70Q128 34 152 48Q192 78 190 100Q172 122 140 122Q110 154 60 150Z','#6cbf4f')+P('M64 96L72 146M88 82L96 144M112 74L116 134','none','#e9c94b',6)+P('M80 148V168M122 134L126 168','none','#5aa84a',10)+C(148,82,18,'#9bd772')+C(148,82,10,'#f3e6a0')+C(151,82,6,K)+P('M150 110Q172 110 188 100','none','#3f7a32',3),
+body('#e07a2c')+E(100,196,28,40,W)+ear3('#e9812f','#4a2a22')+P('M36 88Q44 46 100 46Q156 46 164 88Q152 124 100 156Q48 124 36 88Z','#f08c3a')+M(P('M36 90Q66 92 86 120Q92 138 100 156Q48 130 36 90Z','#fff6ea'))+M(P('M62 90Q73 78 86 92Q74 98 62 90Z',K)+C(77,87,2.5,W))+nose(136,10)+M(P('M66 72Q74 66 84 71','none','#b95a1a',4)),
+body('#7e858d')+M(C(50,54,20,'#6d747c')+C(51,55,11,'#dfe3e6'))+P('M34 96Q40 44 100 44Q160 44 166 96Q150 146 100 152Q50 146 34 96Z','#a4abb2')+M(P('M42 74Q66 62 88 76L94 100Q70 118 36 104Z','#f3f5f6')+P('M46 86Q70 70 92 92Q84 116 44 112Q38 98 46 86Z','#33363c'))+P('M92 46H108L104 98H96Z','#6d747c')+E(100,126,21,18,'#f3f5f6')+M(C(75,94,9,W))+eyes(25,94,7)+nose(116,9)+mouth(128,10),
+body('#efe6da')+ear3('#5c4a45','#d9a5a0')+E(100,98,56,50,'#f5ede1')+E(100,112,34,30,'#8a7067')+ceye(26,90,'#4aa3cf',12)+nose(108,8,'#d98d8d')+mouth(119,12)+M(P('M62 116L26 110M62 122L26 126','none','#8a7067',2.5)),
+[[20,150],[48,186],[82,194]].map(([x,y])=>M(P(`M${80+x/6} 128Q${x+16} 134 ${x} ${y}q-4 12 -14 4`,'none','#d3535f',17))).join('')+E(100,80,56,62,'#e56a72')+dots([[70,42],[92,32],[124,40]],'#f39a9c',7)+M(C(78,92,15,W))+eyes(21,93,9)+P('M88 118Q100 130 112 118','none','#8f2734',4)+M(E(58,112,8,5,'#f39a9c')),
+bigcat('#f0b84a','#fff2d6','#8fbf3f','#7a4d1f')+M(P('M70 60q8-6 12 2M88 52q4 6 0 12M54 84q-4 8 2 12M52 108q2 8 8 10M66 72q-6 0-8 6','none','#5a3516',6))+M(dots([[60,168],[78,182],[62,188]],'#5a3516',6)),
+E(100,206,56,40,'#e0a040')+[...Array(14)].map((_,i)=>{const t=i*Math.PI/7;return C(100+58*Math.cos(t),100+56*Math.sin(t),25,i%2?'#a34f1e':'#b9602a')}).join('')+C(100,100,62,'#a34f1e')+M(C(60,60,15,'#eeb04c')+C(60,61,8,'#a34f1e'))+E(100,102,47,48,'#f5bd59')+M(E(87,124,17,13,'#fff0d2'))+E(100,135,12,8,'#fff0d2')+ceye(20,92,'#c77a1b',9)+nose(110,11)+mouth(122,12),
+body('#744a30',68)+M(C(52,52,22,'#7f5236')+C(53,54,12,'#c4946c'))+E(100,98,57,54,'#8f5e3f')+E(100,122,30,25,'#d8ae86')+eyes(26,86,7)+E(100,110,12,9,K)+mouth(122,11),
+P('M20 205Q30 130 70 122H130Q170 130 180 205Z','#5a3a28')+M(P('M40 170Q52 150 60 205','none','#442a1c',5))+P('M42 96Q44 34 104 36Q158 40 158 96L150 142L134 126L118 148L100 128L82 148L66 126L50 142Z','#fdfbf5')+M(P('M56 76L90 86L88 92L56 86Z','#c9b99b')+C(76,92,9,'#f2b632')+C(77,92,5,K))+P('M84 90Q100 78 116 90Q120 112 102 136Q98 118 84 110Z','#f2a92e')+P('M86 108Q98 112 104 122','none','#b8740f',3),
+P('M0 40Q50 30 100 40T200 40V0H0Z','#eef4f8')+P('M84 72Q88 34 116 18Q114 50 128 74Z','#4f6577')+P('M8 104C40 62 118 56 166 92L194 66Q188 100 196 134L166 112C130 146 60 148 18 126Q34 120 38 114Q20 112 8 104Z','#647d91')+P('M38 114C80 128 130 124 166 104V112C130 146 60 148 18 126Q34 120 38 114Z','#eef3f6')+P('M88 118Q84 150 108 166Q112 140 118 120Z','#4f6577')+P('M74 90V108M84 90V108M94 90V108','none','#40535f',3)+P('M20 116L26 122L30 115L34 120L38 114Z',W)+eye(48,90,6),
+E(100,186,58,60,'#8a6240')+E(100,190,38,46,'#e8d3ae')+[0,1,2].map(r=>[-1,0,1].map(i=>P(`M${92+i*20} ${166+r*13}q8 8 16 0`,'none','#a37b50',3)).join('')).join('')+M(P('M44 26Q46 56 58 74L92 48Q64 42 44 26Z','#74502f'))+E(100,92,56,50,'#9a6f49')+M(C(76,92,27,'#f1e0c0')+C(76,92,18,'#f5b92f')+C(77,92,10,K)+C(80,87,3.5,W))+P('M91 102L109 102L100 122Z','#d98a22'),
+bigcat('#2d2d3a','#454556','#f5c93c','#54465a','#24242f')+M(P('M60 68Q74 60 88 70','none','#4a4a5c',4)),
+scales+P('M44 118Q46 48 100 44Q154 48 156 118Q100 92 44 118Z','#96653a')+[[78,58],[100,54],[122,58],[66,78],[89,76],[111,76],[134,78]].map(([x,y])=>P(`M${x-11} ${y}Q${x} ${y+26} ${x+11} ${y}Z`,'#a87542','#6f4726',2)).join('')+P('M62 108Q100 86 138 108Q134 144 108 166Q100 172 92 166Q66 144 62 108Z','#eccaa4')+eyes(20,118,7)+E(100,162,9,6,'#5b3a26')+M(E(74,136,7,4,'#e3a58c')),
+body('#6b7682')+E(100,200,34,44,'#dfe4e8')+ear3('#6b7682','#3d454e')+P('M34 100Q36 46 100 46Q164 46 166 100L148 108L146 128L124 134L100 160L76 134L54 128L52 108Z','#84909c')+M(P('M52 104Q74 98 88 116L100 158L76 134L56 126Z','#f1f4f6'))+P('M88 104H112L110 140H90Z','#f1f4f6')+P('M100 46L90 104H110Z','#5b6570')+ceye(26,94,'#f0c04a',9)+M(P('M60 80L88 90','none','#4b545e',5))+nose(132,11)+mouth(145,9),
+P('M94 50Q86 20 66 18M94 50Q100 14 122 16','none','#7fc3e0',7)+P('M14 126C14 78 60 56 104 60C142 64 150 92 164 90Q160 68 148 56Q172 54 178 70Q188 56 200 62Q196 88 182 98C176 142 140 164 94 164C44 164 14 154 14 126Z','#2f6594')+P('M16 138Q70 148 128 132Q150 126 164 130C146 154 124 164 94 164C48 164 20 156 16 138Z','#e3eef5')+P('M36 146V152M54 148V158M72 148V161M90 146V161M108 143V160','none','#a9c3d6',3)+P('M106 132Q124 156 146 156Q140 132 128 122Z','#24527a')+eye(58,118,6)+P('M16 136Q46 144 72 138','none','#1c4265',3)];
+const pic=(n,label)=>`<svg viewBox="0 0 200 200" ${label?`role="img" aria-label="${A[n][0]}"`:'aria-hidden="true"'}><rect width="200" height="200" fill="${BE[n/5|0][3]}"/>${D[n]}</svg>`,bare=n=>`<svg viewBox="0 0 200 200">${D[n]}</svg>`;
+const back=`<svg viewBox="0 0 72 106" aria-hidden="true">${P('M36 18L58 53L36 88L14 53Z','none','#f0d79f',2)+P('M36 30L50 53L36 76L22 53Z','#7a1730','#f0d79f',1.5)+C(36,53,5,'#f0d79f')+[[8,8],[64,8],[8,98],[64,98]].map(([x,y])=>C(x,y,3,'#f0d79f')).join('')}</svg>`;
+/* ---------- 溝通內容 ---------- */
+const RL=[['老闆','老闆，關於這件事，想跟您報告一下。','您'],['部屬','這件事，我想先聽聽你的想法。','你'],['同事','這件事，我想跟你對一下。','你'],['客戶','關於這件事，想先確認您的需要。','您'],['伴侶','這件事，我想跟你好好說。','你'],['家人','這件事，我想跟你商量。','你'],['孩子','這件事，我想聽聽你怎麼想。','你'],['朋友','這件事，我想找你聊聊。','你']];
+/* 依六獸：怎麼開口、不要怎麼做、我自己要留意 */
+const TB=[['先寒暄、先肯定，再說正事。','當眾讓他難堪。','你習慣顧氣氛。重點要說出來，別只說「沒關係」。'],['先讓他把話說完，再把重點重述一次。','跟他搶話、翻舊帳。','你話說得快。先停三秒，聽他回完再接。'],['提早講，給他時間想，一次只改一件事。','臨時要他馬上答應。','你認定了就不想改。先問一句：「還有別的做法嗎？」'],['把細節和備案準備好，先回答他擔心的事。','對他說「你想太多了」。','你想得多。把擔心的事寫成三點，一次問完。'],['直接講結論，再補理由，三句內說完。','繞圈子，或解釋一大串。','你很直接。先說一件他做得好的事，再談問題。'],['私下談，用問的，留時間讓他回。','當場逼他表態。','你話少，他只能猜。想法只有一半，也先說出來。']];
+/* 依六親：他在意什麼、先講什麼、開場白 */
+const TR=[['事情穩不穩、大家有沒有被照顧到。','先告訴他，哪些已經安排好了。','基本的部分我先安排好了，{p}覺得哪裡還要注意？'],['公不公平，誰做多、誰做少。','先把分工和功勞講清楚。','我先把分工列出來，我負責這幾項，{p}看這樣可以嗎？'],['自不自在，有沒有彈性。','給他兩、三個選項，讓他自己挑。','我想了兩個做法，{p}比較喜歡哪一個？'],['划不划算，有沒有看得到的成果。','先講好處，再講要花多少時間或錢。','我先說好處和要花的成本，{p}看划不划算？'],['責任和規矩，怕事情出錯。','先講清楚期限、規則和誰負責。','我先把期限和責任列出來，{p}看有沒有漏掉的？']];
+/* 依本質 */
+const TE=['讓他看到之後能怎麼發展。','先回應他的感受，再談做法。','拿出做過的例子，讓他安心。','把標準和數字列出來。','多問他的看法，留一點轉圜。'];
+/* 關係：0同 1我助他 2我壓他 3他壓我 4他助我 */
+const rel5=(a,b)=>(b-a+5)%5;
+const XE=['你們的出發點很像，容易懂對方，也容易卡在同一個地方。','這段互動多半是你在付出，記得說出你需要什麼。','你的標準容易讓對方有壓力，提要求之前先說明理由。','對方的標準容易讓你有壓力，把要求一條一條問清楚。','對方的想法常能幫到你，先聽他說完。'];
+const XR=['你們站在同一種位置，誰做決定、誰收尾，要先講好。','你做的事剛好接上對方要的，把成果說清楚。','你在意的事會擋到對方想要的，先問他能接受到哪裡。','對方在意的事會壓到你的安排，先說出你做得到的範圍。','對方手上有你需要的支援，直接開口請他幫忙。'];
+const VB=['氣氛還算和緩，適合坐下來好好談。','話多、消息也多，先把重點寫下來。','進度慢，急不來，約好下一次確認的時間。','變數多，容易想太多，先查證再討論。','來得又快又急，先處理最要緊的一項。','有話沒攤開，先問清楚彼此不知道的事。'];
+const VR=['有程序、文件或責任要處理。','資源有限，要先談怎麼分。','還在起步，可以先小小試一次。','牽涉到錢、資源或回報，數字要講明白。','有規定和壓力，先守住不能違反的部分。'];
+const XV=[w=>`跟${w}的步調很合`,w=>`對${w}有幫助`,w=>`讓${w}有壓力`,w=>`${w}管得住`,w=>`需要${w}投入很多`];
+$('rel').innerHTML=RL.map((r,i)=>`<label><input type="radio" name="r" value="${i}" ${i?'':'checked'}>${r[0]}</label>`).join('');
+$('pair').innerHTML=bare(21)+bare(0);
+/* ---------- 抽牌 ---------- */
+const ST=[['本質','底色',12],['風格','做法',6],['角色','位置',5]],ORD=[1,2,0];
+const fresh=()=>({g:-1,r:0,q:'',p:[[],[],[]],d:null,show:false});let S=fresh();
+const rnd=n=>{const u=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n};
+const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=p=>EK.indexOf(BR[p[0]].el),an=p=>p[1]*5+el(p),name=p=>RO[p[2]][1]+A[an(p)][0];
+const face=(s,v)=>s===0?BR[v].b:s===1?BE[v][0]:RO[v][0];
+const who=()=>RL[S.r][0],G=()=>[['你自己','想著你面對這件事的心情，三排各選一張'],['你的'+who(),'想著對方平常的樣子，三排各選一張'],['這件事','想著要談的內容，三排各選一張']];
+const deal=()=>{S.d=ST.map(t=>shuf(t[2]));S.p[S.g]=[]};
+const full=p=>[0,1,2].every(i=>p[i]!=null);
+let fx=true;
+function draw(){
+ const g=S.g;$('ask').hidden=g!==-1;$('deal').hidden=g<0||g>2;$('res').hidden=g!==3;
+ if(g>=0&&g<3){
+  const p=S.p[g],[t,d]=G()[g];
+  $('dots').innerHTML=['我',who(),'這件事'].map((x,i)=>`<span class="${i===g?'now':i<g?'ok':''}">${x}</span>`).join('');
+  $('dt').textContent=`第${'一二三'[g]}組：${t}`;$('ds').textContent=d;
+  $('decks').innerHTML=ORD.map(s=>`<div class="deck"><h3>${ST[s][0]}<small>${p[s]!=null?mean(s,p[s]):'選一張，看'+ST[s][1]}</small></h3><div class="cards">${S.d[s].map((v,i)=>{const up=p[s]===v,dn=p[s]!=null;return`<button class="card ${up?'up':dn?'dim':''}" style="animation-delay:${fx&&!dn?i*25:0}ms${fx||up?'':';animation:none'}" data-s="${s}" data-v="${i}" ${dn?'disabled':''} aria-label="${up?face(s,v):ST[s][0]+'第'+(i+1)+'張'}">${up?`<b>${face(s,v)}</b>`:back}</button>`}).join('')}</div></div>`).join('');
+  $('foot').innerHTML=full(p)?`<div class="got">${pic(an(p),1)}<div><p>${g===2?'這件事像一隻':g?'你的'+who()+'現在像一隻':'你現在像一隻'}</p><h2>${name(p)}</h2></div></div><button class="btn" id="nx" style="margin-top:18px">${g<2?'抽下一組：'+(g?'這件事':who()):'看怎麼溝通'}</button>`:p.length?'':'<button class="btn alt" id="rs">再洗一次</button>';
+  if($('rs'))$('rs').onclick=()=>{deal();fx=true;draw()};
+  if($('nx')){$('nx').onclick=next;$('nx').scrollIntoView({block:'nearest',behavior:'smooth'});$('nx').focus({preventScroll:true})}
+ }
+ if(g===3)result();
+}
+const mean=(s,v)=>s===0?EL[BR[v].el][1].split('，')[0]:s===1?BE[v][1]:RO[v][1].replace(/的$/,'');
+const line=()=>RL[S.r][1]+TR[S.p[1][2]][2].replace('{p}',RL[S.r][2]);
+const you=t=>t.replaceAll('他','你');
+function result(){
+ const [m,o,v]=S.p,w=who(),me=TB[m[1]],ot=TB[o[1]];
+ const fig=(p,t)=>`<figure><b>${t}</b><div class="p">${pic(an(p),1)}</div><h2>${name(p)}</h2><small>${ORD.map(s=>face(s,p[s])).join('・')}</small></figure>`;
+ $('res').innerHTML=`<h1 id="rt" tabindex="-1">你和${w}，現在是這樣</h1>${S.q?`<p class="sub">要談的事：${esc(S.q)}</p>`:''}
+ <div class="trio">${fig(m,'我')}${fig(o,w)}${fig(v,'這件事')}</div>
+ <div class="say"><h3>可以這樣開口</h3><p>「${line()}」</p></div>
+ <div class="two">
+  <div><h2>你怎麼跟${w}說</h2><h3>先知道對方可能在意</h3><p>${TR[o[2]][0]}${TR[o[2]][1]}</p><h3>說的方式</h3><p>${ot[0]}${TE[el(o)]}</p><h3>盡量不要</h3><p>${ot[1]}</p><h3>你自己留意</h3><p>${me[2]}</p></div>
+  <div><h2>${w}怎麼跟你說，你比較聽得進去</h2><h3>你在意的是</h3><p>${TR[m[2]][0]}</p><h3>可以請對方這樣做</h3><p>${you(TR[m[2]][1])}${you(me[0])}${you(TE[el(m)])}</p><h3>容易讓你關上耳朵</h3><p>${you(me[1])}</p><h3>你可以先告訴對方</h3><p>「我比較在意${TR[m[2]][0].replace(/。$/,'')}，我們先談這個好嗎？」</p></div>
+  <div><h2>你們兩個的互動</h2><h3>想法上</h3><p>${XE[rel5(el(m),el(o))]}</p><h3>位置上</h3><p>${XR[rel5(m[2],o[2])]}</p></div>
+  <div><h2>這件事現在的狀況</h2><h3>先看氣氛</h3><p>${VB[v[1]]}${VR[v[2]]}</p><h3>對兩個人的影響</h3><p>這件事${XV[rel5(el(v),el(m))]('你')}，${XV[rel5(el(v),el(o))]('對方')}。</p></div>
+ </div>
+ <p class="note">對方那一組，是從牌面看他此刻的心境。記得也聽聽他親口怎麼說。</p>
+ <div class="share"><img id="si" alt="分享圖：我是${name(m)}，${w}是${name(o)}"><div><h2>分享這一組神獸</h2><p>圖片只放動物和開場白，不放你寫的事情。</p>${S.q?`<label class="tg"><input type="checkbox" id="sq" ${S.sh?'checked':''}>把要談的事也放上去</label>`:''}
+ <div class="sb"><a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}">Facebook</a><a class="ln" id="ln" target="_blank" rel="noopener">LINE</a><a class="th" id="th" target="_blank" rel="noopener">脆 Threads</a><button class="cp" id="cp">複製文字</button></div><p class="note" id="cm" aria-live="polite">長按圖片可以儲存。</p></div></div>
+ <div class="acts"><button class="btn" id="again">換一個人再抽</button><a class="btn alt" href="#join">想學怎麼解牌</a></div>`;
+ const lk=()=>{$('ln').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(U)+'&text='+encodeURIComponent(cap());$('th').href='https://www.threads.net/intent/post?text='+encodeURIComponent(cap()+'\n'+U)};
+ const ps=()=>{const k=S;poster().then(c=>{if(S===k&&$('si'))$('si').src=c.toDataURL('image/jpeg',.92)}).catch(()=>{if($('cm'))$('cm').textContent='分享圖沒有產生，請改用截圖。'})};lk();ps();
+ if($('sq'))$('sq').onchange=e=>{S.sh=e.target.checked;lk();ps()};
+ $('cp').onclick=async()=>{const t=cap()+'\n'+U;let k=false;try{await navigator.clipboard.writeText(t);k=true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{k=document.execCommand('copy')}catch{}a.remove()}$('cm').textContent=k?'已複製，可以貼到 LINE 或貼文裡。':'沒有複製成功，請改用截圖。'};
+ $('again').onclick=()=>{S=fresh();$('q').value='';draw();top0()};
+}
+const U='https://mbpt-2027.vercel.app/beast/duo',QQ=()=>S.sh?S.q:'';
+const cap=()=>`${QQ()?'要談的事：'+QQ()+'\n':''}我是【${name(S.p[0])}】，我的${who()}是【${name(S.p[1])}】！\n\n可以這樣開口：\n「${line()}」\n\n換你抽，你和對方是哪一隻神獸？ #MBPT神獸人格`;
+async function poster(){
+ const [m,o,v]=S.p,c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;const SF='"Noto Serif TC",serif',SA='"Noto Sans TC",sans-serif',w=who(),all='我和，現在各是一隻神獸這件事：可以這樣開口「」換你抽'+w+name(m)+name(o)+name(v)+line()+QQ();
+ try{await Promise.race([Promise.all([document.fonts.load('900 60px '+SF,all),document.fonts.load('700 38px '+SA,all)]),new Promise(r=>setTimeout(r,4000))])}catch{}
+ const T=(t,X,y,f,k)=>{x.font=f;x.fillStyle=k;x.fillText(t,X,y)},W=(t,mx)=>{const L=[''];for(const ch of t){if(x.measureText(L.at(-1)+ch).width>mx&&!'，。、？！」'.includes(ch))L.push('');L[L.length-1]+=ch}return L};
+ const I=async(n,X,Y,z)=>{const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(pic(n).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" '));await i.decode();x.save();x.beginPath();x.roundRect(X,Y,z,z,z*.09);x.clip();x.drawImage(i,X,Y,z,z);x.restore();x.lineWidth=z*.02;x.strokeStyle='#f0d79f';x.beginPath();x.roundRect(X,Y,z,z,z*.09);x.stroke()};
+ x.fillStyle='#7a1730';x.fillRect(0,0,1080,1350);x.textAlign='center';
+ T('我和'+w+'，現在是這樣',540,130,'900 66px '+SF,'#f0d79f');
+ await I(an(m),80,200,440);await I(an(o),560,200,440);
+ T('我',300,700,'700 38px '+SA,'#f0d79f');T(w,780,700,'700 38px '+SA,'#f0d79f');T(name(m),300,768,'900 52px '+SF,'#fff');T(name(o),780,768,'900 52px '+SF,'#fff');
+ await I(an(v),80,822,150);x.textAlign='left';T(QQ()?'這件事：'+(QQ().length>16?QQ().slice(0,16)+'…':QQ()):'這件事',256,884,'700 34px '+SA,'#f0d79f');T(name(v),256,946,'900 48px '+SF,'#fff');
+ x.fillStyle='#fffaf0';x.beginPath();x.roundRect(80,1006,920,214,26);x.fill();T('可以這樣開口',116,1056,'700 30px '+SA,'#7a1730');x.font='700 37px '+SA;W('「'+line()+'」',850).slice(0,3).forEach((t,i)=>T(t,116,1108+i*48,'700 37px '+SA,'#2b1218'));
+ x.textAlign='center';T('mbpt-2027.vercel.app/beast/duo',540,1292,'700 34px '+SA,'#fff');return c}
+const top0=()=>$('game').scrollIntoView({block:'start'});
+function next(){S.g++;fx=true;if(S.g<3)deal();draw();top0();(S.g<3?$('dt'):$('rt')).focus({preventScroll:true})}
+$('decks').onclick=e=>{const b=e.target.closest('.card');if(!b||b.disabled)return;const s=+b.dataset.s;S.p[S.g][s]=S.d[s][+b.dataset.v];fx=false;draw()};
+$('form').onsubmit=e=>{e.preventDefault();S=fresh();S.q=$('q').value.trim();S.r=+document.querySelector('[name=r]:checked').value;next()};
+const start=d=>{if(d&&d.S&&d.v===1){S=d.S;$('q').value=S.q}draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,v:1}));h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
