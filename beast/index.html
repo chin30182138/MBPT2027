@@ -76,6 +76,10 @@ svg{display:block;width:100%}
 .sb .th{background:#111}.sb .sv,.sb .cp{background:var(--gold);color:#4a0c1c}
 @media(max-width:560px){.share{grid-template-columns:minmax(0,1fr)}.share img{max-width:240px;margin:auto}.win,.read{grid-template-columns:minmax(0,1fr)}.port{max-width:250px;margin:auto}.win{text-align:center}.three{justify-content:center}.card{width:66px;height:96px}#cards{gap:8px}}
 </style>
+<style>
+.tn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;background:var(--deep);padding:0 max(5vw,16px)}.tn a{display:flex;align-items:center;min-height:44px;color:#f6dcc9;font-size:15px;text-underline-offset:4px}
+</style>
+<nav class="tn" aria-label="學會網站"><a href="https://mbpt-association-tw.vercel.app/">← 學會首頁</a><a href="https://2026-01.vercel.app/cards/">布袋戲牌卡 →</a></nav>
 <main>
 <section id="game" class="band">
   <div id="ask">
@@ -284,7 +288,7 @@ function draw(){
   <div class="sb"><button class="sv" id="ws" hidden>分享圖片</button><button class="sv" id="sv" hidden>下載圖片</button><button class="cp" id="copy">複製文字</button></div>
   <textarea id="tx" aria-label="貼文文字" readonly rows="6">${esc(cap(p)+'\n'+LK(p))}</textarea>
   <p class="note" id="cm" aria-live="polite">長按上面的圖片也可以儲存。</p></details></div></div>
-  <div class="acts"><button class="btn" id="again">換一件事再抽</button><a class="btn alt" href="#join">想學得更深入</a></div>`;
+  <div class="acts"><button class="btn" id="again">換一件事再抽</button><a class="btn alt" href="https://2026-01.vercel.app/cards/">用布袋戲牌卡看更深</a><a class="btn alt" href="#join">想學怎麼解牌</a></div>`;
   if($('sq'))$('sq').onchange=e=>{S.hide=!e.target.checked;draw();$('sq').focus({preventScroll:true})};
   const say=t=>$('cm').textContent=t,cp=ok=>{
    /* 先同步複製，再讓連結跳轉；手機切到 FB 後網頁就不能再複製 */
