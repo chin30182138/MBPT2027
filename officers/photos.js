@@ -10,7 +10,8 @@
   };
   // 個人介紹：顯示在相片下方，一行一項。
   const bios = {
-    '蔡瀚文': ['中華楊救貧堪輿學術協會　現任理事長', '中華道教象天道派　掌門宗師']
+    '蔡瀚文': ['中華楊救貧堪輿學術協會　現任理事長', '中華道教象天道派　掌門宗師'],
+    '康瓊真': ['台南市堪輿文化學會　理事長']
   };
   document.querySelectorAll('.officer-card').forEach((card) => {
     const name = card.querySelector('h3')?.textContent.trim();
