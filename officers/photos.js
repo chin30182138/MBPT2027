@@ -8,9 +8,25 @@
     '林蔚青': 'lin-weiqing', '蔡粟涵': 'cai-suhan', '杜銘忠': 'du-mingzhong', '洪嘉鎂': 'hong-jiamei',
     '吳燿州': 'wu-yaozhou', '許逸偉': 'xu-yiwei', '李美玉': 'li-meiyu', '陳誌誠': 'chen-zhicheng', '王宗宸': 'wang-zongchen', '王金津': 'wang-jinjin', '蘇美圜': 'su-meiyuan', '林婷秋': 'lin-tingqiu', '孫立昇': 'sun-lisheng', '許茗惠': 'xu-minghui'
   };
+  // 個人介紹：顯示在相片下方，一行一項。
+  const bios = {
+    '蔡瀚文': ['中華楊救貧堪輿學術協會　現任理事長', '中華道教象天道派　掌門宗師']
+  };
   document.querySelectorAll('.officer-card').forEach((card) => {
     const name = card.querySelector('h3')?.textContent.trim();
     const box = card.querySelector('.officer-photo');
+    if (bios[name] && !card.querySelector('.officer-bio')) {
+      const bio = document.createElement('div');
+      bio.className = 'officer-bio';
+      bio.style.cssText = 'grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px';
+      bios[name].forEach((line, i) => {
+        const p = document.createElement('p');
+        p.textContent = line;
+        p.style.cssText = 'font-size:14px;line-height:1.7;margin:' + (i ? '4px' : '0') + ' 0 0';
+        bio.append(p);
+      });
+      card.append(bio);
+    }
     if (!photos[name] || !box || box.querySelector('img')) return;
     const img = new Image(104, 130);
     img.alt = (card.querySelector('.officer-role')?.textContent || '') + name;
