@@ -1,0 +1,16 @@
+// 學會網站理監事頁與顧問頁的相片對照。日後新增相片：把圖放進本資料夾，並在這裡加一行「姓名: 檔名」。
+(() => {
+  const photos = {
+    '林蔚青': 'lin-weiqing', '蔡粟涵': 'cai-suhan', '杜銘忠': 'du-mingzhong', '洪嘉鎂': 'hong-jiamei',
+    '王宗宸': 'wang-zongchen', '王金津': 'wang-jinjin', '蘇美圜': 'su-meiyuan', '林婷秋': 'lin-tingqiu', '許茗惠': 'xu-minghui'
+  };
+  document.querySelectorAll('.officer-card').forEach((card) => {
+    const name = card.querySelector('h3')?.textContent.trim();
+    const box = card.querySelector('.officer-photo');
+    if (!photos[name] || !box || box.querySelector('img')) return;
+    const img = new Image(104, 130);
+    img.alt = (card.querySelector('.officer-role')?.textContent || '') + name;
+    img.onload = () => { box.replaceChildren(img); box.removeAttribute('aria-hidden'); };
+    img.src = 'https://mbpt-2027.vercel.app/officers/' + photos[name] + '.jpg';
+  });
+})();
