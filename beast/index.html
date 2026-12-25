@@ -147,6 +147,7 @@ footer{background:var(--deep);color:#f6dcc9;text-align:center;padding:28px 16px}
 </main>
 <footer>MBPT神獸人格學　創始人 林蔚青<br>中華MBPT神獸人格研究學會</footer>
 <dialog id="dlg" aria-labelledby="dn"><div id="dp"></div><div class="b"><h2 id="dn"></h2><div id="db"></div><button class="btn" id="dx">關閉</button></div></dialog>
+<script src="/beast/sound.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -257,8 +258,8 @@ const deal=()=>{S.deck=shuf(ST[cur()][2]);S.open=-1;draw();mixing()};
 /* 洗牌動畫：收攏、交錯、發回；結果由 shuf() 決定，每一輪、每次按「再洗一次」都重新亂數 */
 let mix=0;
 function mixing(){
- const box=$('cards'),cs=[...box.children];if(!cs[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const id=++mix,b=box.getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height/2;$('ds').textContent='洗牌中……';box.classList.add('mix');
+ const box=$('cards'),cs=[...box.children];if(!cs[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches){window.beastSound?.deal();return}
+ const id=++mix,b=box.getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height/2;$('ds').textContent='洗牌中……';box.classList.add('mix');window.beastSound?.shuffle();
  const an=cs.map((c,i)=>{const q=c.getBoundingClientRect(),x=X-q.left-q.width/2,y=Y-q.top-q.height/2,t=(a,d,z)=>`translate(${x+a}px,${y+d}px) rotate(${z}deg)`,w=(i%2?1:-1)*(46+rnd(26));
   c.style.zIndex=rnd(20);return c.animate([{transform:'none'},{transform:t(0,0,i-5),offset:.22},{transform:t(w,-6,w/9),offset:.38},{transform:t(0,0,0),offset:.52},{transform:t(-w,6,-w/9),offset:.66},{transform:t(0,0,0),offset:.78},{transform:'none'}],{duration:1500,easing:'ease-in-out'}).finished});
  Promise.all(an).catch(()=>{}).then(()=>{if(id!==mix)return;mix=0;box.classList.remove('mix');cs.forEach(c=>c.style.zIndex='');if(S.step>=0&&S.step<3)$('ds').textContent=ST[cur()][1]})}
@@ -352,8 +353,8 @@ const played=async()=>{let first=false;try{first=!localStorage.getItem('mbpt-bea
  const [d,p]=await Promise.all([cnt('hit','beast-draws'),first?cnt('hit','beast-players'):null]);
  if(d)N.d=d;if(p){N.p=p;const e=$('nth');if(e){e.textContent=`你是第 ${p.toLocaleString()} 位現出原形的人！`;e.hidden=false}}showN()};
 const top0=()=>$('game').scrollIntoView({block:'start'});
-function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})}else{const d=new Date();log.unshift({q:S.q,p:S.pick,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,10);save();hist();draw();played();$('rt').focus({preventScroll:true})}top0()}
-$('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0||mix)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];draw()};
+function next(){S.step++;if(S.step<3){deal();$('dt').focus({preventScroll:true})}else{const d=new Date();log.unshift({q:S.q,p:S.pick,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,10);save();hist();draw();window.beastSound?.reveal();played();$('rt').focus({preventScroll:true})}top0()}
+$('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||S.open>=0||mix)return;S.open=+b.dataset.i;S.pick[cur()]=S.deck[S.open];window.beastSound?.flip(S.step);draw()};
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;S.q=$('q').value}};
 $('q').oninput=()=>S.q=$('q').value;
 $('form').onsubmit=e=>{e.preventDefault();S.q=$('q').value.trim();S.hide=PV();S.step=0;S.pick=[];deal();top0();$('dt').focus({preventScroll:true})};

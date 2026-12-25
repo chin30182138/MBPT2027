@@ -100,6 +100,7 @@ footer{background:var(--deep);color:#f6dcc9;text-align:center;padding:28px 16px}
 </div></section>
 </main>
 <footer>MBPT神獸人格學　創始人 林蔚青<br>中華MBPT神獸人格研究學會</footer>
+<script src="/beast/sound.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -221,7 +222,7 @@ function draw(){
   $('dt').textContent=`第${'一二三'[g]}組：${t}`;$('ds').textContent=d;
   $('decks').innerHTML=ORD.map(s=>`<div class="deck"><h3>${ST[s][0]}<small>${p[s]!=null?mean(s,p[s]):'選一張，看'+ST[s][1]}</small></h3><div class="cards">${S.d[s].map((v,i)=>{const up=p[s]===v,dn=p[s]!=null;return`<button class="card ${up?'up':dn?'dim':''}" style="animation-delay:${fx&&!dn?i*25:0}ms${fx||up?'':';animation:none'}" data-s="${s}" data-v="${i}" ${dn?'disabled':''} aria-label="${up?face(s,v):ST[s][0]+'第'+(i+1)+'張'}">${up?`<b>${face(s,v)}</b>`:back}</button>`}).join('')}</div></div>`).join('');
   $('foot').innerHTML=full(p)?`<div class="got">${pic(an(p),1)}<div><p>${g===2?'這件事像一隻':g?'你的'+who()+'現在像一隻':'你現在像一隻'}</p><h2>${name(p)}</h2></div></div><button class="btn" id="nx" style="margin-top:18px">${g<2?'抽下一組：'+(g?'這件事':who()):'看怎麼溝通'}</button>`:p.length?'':'<button class="btn alt" id="rs">再洗一次</button>';
-  if($('rs'))$('rs').onclick=()=>{deal();fx=true;draw()};
+  if($('rs'))$('rs').onclick=()=>{deal();fx=true;window.beastSound?.deal();draw()};
   if($('nx')){$('nx').onclick=next;$('nx').scrollIntoView({block:'nearest',behavior:'smooth'});$('nx').focus({preventScroll:true})}
  }
  if(g===3)result();
@@ -266,8 +267,8 @@ async function poster(){
  x.fillStyle='#fffaf0';x.beginPath();x.roundRect(80,1006,920,214,26);x.fill();T('可以這樣開口',116,1056,'700 30px '+SA,'#7a1730');x.font='700 37px '+SA;W('「'+line()+'」',850).slice(0,3).forEach((t,i)=>T(t,116,1108+i*48,'700 37px '+SA,'#2b1218'));
  x.textAlign='center';T('mbpt-2027.vercel.app/beast/duo',540,1292,'700 34px '+SA,'#fff');return c}
 const top0=()=>$('game').scrollIntoView({block:'start'});
-function next(){S.g++;fx=true;if(S.g<3)deal();draw();top0();(S.g<3?$('dt'):$('rt')).focus({preventScroll:true})}
-$('decks').onclick=e=>{const b=e.target.closest('.card');if(!b||b.disabled)return;const s=+b.dataset.s;S.p[S.g][s]=S.d[s][+b.dataset.v];fx=false;draw()};
+function next(){S.g++;fx=true;if(S.g<3)deal();window.beastSound?.[S.g<3?'deal':'reveal']();draw();top0();(S.g<3?$('dt'):$('rt')).focus({preventScroll:true})}
+$('decks').onclick=e=>{const b=e.target.closest('.card');if(!b||b.disabled)return;const s=+b.dataset.s;S.p[S.g][s]=S.d[s][+b.dataset.v];fx=false;window.beastSound?.flip(ORD?.indexOf(s)??s);draw()};
 $('form').onsubmit=e=>{e.preventDefault();S=fresh();S.q=$('q').value.trim();S.r=+document.querySelector('[name=r]:checked').value;next()};
 const start=d=>{if(d&&d.S&&d.v===1){S=d.S;$('q').value=S.q}draw()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,v:1}));h?.ready?h.ready(start):start(h?.data);
