@@ -15,6 +15,19 @@
       ],
       link: 'https://line.me/ti/p/~chin573365',
       button: '用 LINE 報名'
+    },
+    {
+      end: '2027-01-23T11:00:00+08:00',
+      tag: '即將開課',
+      when: '116 年 1 月 23 日（六）上午 9:00－11:00',
+      title: '仙人指路卜卦系列「五行化解班」第一堂',
+      rows: [
+        ['課程內容', '卜卦系列五行化解，第一堂開課'],
+        ['主辦', '仙人指路占卜研究學會'],
+        ['課程詢問', '上課地點、費用與後續堂次，請用 LINE 詢問']
+      ],
+      link: 'https://line.me/ti/p/~chin573365',
+      button: '用 LINE 詢問'
     }
   ];
   const host = document.getElementById('upcoming-events');
