@@ -11,7 +11,8 @@
   // 個人介紹：顯示在相片下方，一行一項。
   const bios = {
     '蔡瀚文': ['中華楊救貧堪輿學術協會　現任理事長', '中華道教象天道派　掌門宗師'],
-    '康瓊真': ['台南市堪輿文化學會　理事長']
+    '康瓊真': ['台南市堪輿文化學會　理事長'],
+    '許茗惠': ['國際認證芳療師・NLP 執行師', '艾瑪藝森療育工作室　主理人', '台南市堪輿文化學會　監事', '靜宜大學化粧品科學系　碩士', '英國 IFPA、美國 NAHA 國際專業芳療師認證']
   };
   document.querySelectorAll('.officer-card').forEach((card) => {
     const name = card.querySelector('h3')?.textContent.trim();
