@@ -2,7 +2,7 @@
 (() => {
   const photos = {
     '林蔚青': 'lin-weiqing', '蔡粟涵': 'cai-suhan', '杜銘忠': 'du-mingzhong', '洪嘉鎂': 'hong-jiamei',
-    '王宗宸': 'wang-zongchen', '王金津': 'wang-jinjin', '蘇美圜': 'su-meiyuan', '林婷秋': 'lin-tingqiu', '許茗惠': 'xu-minghui'
+    '陳誌誠': 'chen-zhicheng', '王宗宸': 'wang-zongchen', '王金津': 'wang-jinjin', '蘇美圜': 'su-meiyuan', '林婷秋': 'lin-tingqiu', '許茗惠': 'xu-minghui'
   };
   document.querySelectorAll('.officer-card').forEach((card) => {
     const name = card.querySelector('h3')?.textContent.trim();
