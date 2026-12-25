@@ -1,6 +1,7 @@
 // 學會網站理監事頁與顧問頁的相片對照。日後新增相片：把圖放進本資料夾，並在這裡加一行「姓名: 檔名」。
 (() => {
   const photos = {
+    '洪櫻芬': 'hong-yingfen',
     '楊淑忻': 'yang-shuxin', '劉慧美': 'liu-huimei', '蔡仁欣': 'cai-renxin',
     '林蔚青': 'lin-weiqing', '蔡粟涵': 'cai-suhan', '杜銘忠': 'du-mingzhong', '洪嘉鎂': 'hong-jiamei',
     '吳燿州': 'wu-yaozhou', '許逸偉': 'xu-yiwei', '陳誌誠': 'chen-zhicheng', '王宗宸': 'wang-zongchen', '王金津': 'wang-jinjin', '蘇美圜': 'su-meiyuan', '林婷秋': 'lin-tingqiu', '許茗惠': 'xu-minghui'
