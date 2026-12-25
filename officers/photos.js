@@ -2,7 +2,7 @@
 (() => {
   const photos = {
     '蔡志祥': 'cai-zhixiang',
-    '蔡瀚文': 'cai-hanwen', '康瓊真': 'kang-qiongzhen',
+    '蔡瀚文': 'cai-hanwen', '康瓊眞': 'kang-qiongzhen',
     '劉芳利': 'liu-fangli',
     '洪櫻芬': 'hong-yingfen',
     '楊淑忻': 'yang-shuxin', '劉慧美': 'liu-huimei', '蔡仁欣': 'cai-renxin',
@@ -12,11 +12,15 @@
   // 個人介紹：顯示在相片下方，一行一項。
   const bios = {
     '蔡瀚文': ['中華楊救貧堪輿學術協會　現任理事長', '中華道教象天道派　掌門宗師'],
-    '康瓊真': ['台南市堪輿文化學會　理事長'],
+    '康瓊眞': ['台南市堪輿文化學會　理事長'],
     '許茗惠': ['國際認證芳療師・NLP 執行師', '艾瑪藝森療育工作室　主理人', '台南市堪輿文化學會　監事', '靜宜大學化粧品科學系　碩士', '英國 IFPA、美國 NAHA 國際專業芳療師認證']
   };
+  // 姓名用字校正：頁面原稿的字 → 本人正確用字
+  const fixes = { '康瓊真': '康瓊眞' };
   document.querySelectorAll('.officer-card').forEach((card) => {
-    const name = card.querySelector('h3')?.textContent.trim();
+    const title = card.querySelector('h3');
+    if (title && fixes[title.textContent.trim()]) title.textContent = fixes[title.textContent.trim()];
+    const name = title?.textContent.trim();
     const box = card.querySelector('.officer-photo');
     if (bios[name] && !card.querySelector('.officer-bio')) {
       const bio = document.createElement('div');
