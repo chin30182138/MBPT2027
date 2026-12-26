@@ -47,6 +47,17 @@
     ['2027-03-20', 'class', '五行', '上午 9:00－11:00　五行化解班'],
     ['2027-03-27', 'class', '五行', '上午 9:00－11:00　五行化解班']
   ];
+  // 學會首頁的精簡版：只列標題、時間、地點和費用，細節連到「課程活動」頁
+  const home = document.getElementById('home-events');
+  const soon = events.filter((e) => Date.now() < Date.parse(e.end));
+  if (home && soon.length) {
+    const style = document.createElement('style');
+    style.textContent = '#home-events .he{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-bottom:26px}#home-events article{display:flex;flex-direction:column;align-items:flex-start;background:#174f45;color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px)}#home-events time{color:#f0d79f;font-weight:800;font-size:17px}#home-events h3{font-size:clamp(22px,2.6vw,29px);line-height:1.4;margin:8px 0 12px;color:#fff;text-wrap:balance}#home-events article p{margin:0 0 4px;font-size:16px;line-height:1.75;color:#e4f0ec}#home-events .v2-button{margin-top:auto;background:#f0d79f;color:#152421}#home-events article p:last-of-type{margin-bottom:20px}';
+    document.head.append(style);
+    const row = (e, k) => (e.rows.find((r) => r[0] === k) || [])[1];
+    home.innerHTML = '<div class="v2-heading"><p class="v2-kicker">UPCOMING</p><h2>近期活動</h2></div><div class="he">' + soon.map((e) => `<article><time datetime="${e.end.slice(0, 10)}">${e.when}</time><h3>${e.title}</h3><p>地點：${row(e, '地點')}</p><p>費用：${row(e, '費用')}</p><a class="v2-button" href="/activities.html">看詳情與報名</a></article>`).join('') + '</div><a class="text-link-v2" href="/activities.html#course-calendar">看課程行事曆 →</a>';
+    home.hidden = false;
+  }
   const host = document.getElementById('upcoming-events');
   const open = events.filter((e) => Date.now() < Date.parse(e.end));
   const today = new Date(Date.now() + 288e5).toISOString().slice(0, 10);
